@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a session · A1 Photography GTA</title>
+<meta name="description" content="Request a headshot session at your home or office anywhere in the GTA. No payment now.">
+<meta name="theme-color" content="#0c0a09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book a session · A1 Photography GTA">
+<meta property="og:description" content="Request a headshot session at your home or office anywhere in the GTA. No payment now.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="A1 Photography GTA, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="2.2" fill="#e8643c"/></svg>
+      <span>A1 Photography <em>GTA</em></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="packages.html">Packages</a>
+      <a href="teams.html">Team Day</a>
+      <a href="work.html">Work</a>
+      <a href="prepare.html">Your session</a>
+      <a href="faq.html">Questions</a>
+      <a class="nav-book" href="book.html">Book a session</a>
+    </nav>
+    <a class="btn btn-sm top-book" href="book.html">Book <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero book-hero">
+  <div class="wrap book-in">
+    <div class="book-intro">
+      <p class="eyebrow" data-reveal><span class="dot"></span>Book a session</p>
+      <h1 data-reveal style="--d:1">Let's find you <em>a time.</em></h1>
+      <p class="lede" data-reveal style="--d:2">Tell me what you'd like and when. I'll text or email you back to confirm a time.</p>
+      <div class="contact-cards" data-reveal style="--d:3">
+        <a class="contact-card glow" href="tel:+14377274621"><span>Prefer to chat first?</span><b>Call 437-727-4621</b></a>
+        <a class="contact-card glow" href="sms:+14377274621"><span>Quick question?</span><b>Send a text</b></a>
+      </div>
+      <p class="referral" data-reveal style="--d:4"><b>Send a friend.</b> When someone you referred books, you get a free extra edited photo.</p>
+    </div>
+    <div class="form-wrap glow" data-reveal style="--d:2">
+      <form class="book-form" id="bookForm" novalidate>
+        <label>Package
+          <select name="package" id="pkgSelect"></select>
+        </label>
+        <label id="peopleWrap" hidden>Number of people
+          <input name="people" type="number" min="3" max="40" value="6" inputmode="numeric">
+        </label>
+        <div class="row2">
+          <label>Where
+            <select name="where">
+              <option>At my home</option>
+              <option>At my office</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label>City or area<input name="area" placeholder="e.g. Mississauga, Oakville"></label>
+        </div>
+        <div class="row2">
+          <label>Preferred date<input name="date" type="date" id="dateIn"></label>
+          <label>Time of day
+            <select name="tod" id="todSel">
+              <option>Any time</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+          </label>
+        </div>
+        <label>Your name<input name="name" autocomplete="name"></label>
+        <div class="row2">
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+        </div>
+        <label><span>Anything else? <span class="opt">(optional)</span></span><textarea name="notes" rows="3" placeholder="For example: for my LinkedIn, I'd like one outdoor shot"></textarea></label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="btn full btn-lg" type="submit">Send request <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></button>
+        <p class="small muted center">No payment now. I'll confirm the details with you first.</p>
+      </form>
+      <div class="sent" id="sent" hidden tabindex="-1">
+        <div class="sent-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Almost <em>there.</em></h2>
+        <p id="sentText"></p>
+        <div class="sent-actions" id="sentActions"></div>
+        <button type="button" class="linkish" id="again">Change something</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="brand-foot">A1 Photography <em>GTA</em></p>
+      <p class="muted">Headshots at your home or office.<br>Based in Mississauga, working across the GTA.</p>
+    </div>
+    <div>
+      <p class="foot-h">Explore</p>
+      <ul class="foot-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="teams.html">Team Day</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="prepare.html">Your session</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Contact</p>
+      <ul class="foot-list">
+        <li><a href="tel:+14377274621">437-727-4621</a></li>
+        <li><a href="mailto:contact@alimalikbusiness.ca">contact@alimalikbusiness.ca</a></li>
+        <li><a href="book.html">Book a session</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap small muted foot-copy">© <span id="yr"></span> A1 Photography GTA</p>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn ghost" href="sms:+14377274621">Text</a>
+  <a class="btn" href="book.html">Book a session</a>
+</div>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

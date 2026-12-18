@@ -5,310 +5,218 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A1 Photography GTA · Headshots at your home or office</title>
 <meta name="description" content="Professional headshots across the GTA. A photographer with a portable studio comes to your home or office. Based in Mississauga. Sessions from $49.">
+<meta name="theme-color" content="#0c0a09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A1 Photography GTA · Headshots at your home or office">
+<meta property="og:description" content="Professional headshots across the GTA. A photographer with a portable studio comes to your home or office. Based in Mississauga. Sessions from $49.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top" aria-label="A1 Photography GTA, back to top">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="2" fill="var(--safelight)"/></svg>
+    <a class="brand" href="index.html" aria-label="A1 Photography GTA, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="2.2" fill="#e8643c"/></svg>
       <span>A1 Photography <em>GTA</em></span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#packages">Packages</a>
-      <a href="#teams">Teams</a>
-      <a href="#prepare">What to wear</a>
-      <a href="#faq">Questions</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="packages.html">Packages</a>
+      <a href="teams.html">Team Day</a>
+      <a href="work.html">Work</a>
+      <a href="prepare.html">Your session</a>
+      <a href="faq.html">Questions</a>
+      <a class="nav-book" href="book.html">Book a session</a>
     </nav>
-    <a class="btn small" href="#book">Book</a>
+    <a class="btn btn-sm top-book" href="book.html">Book <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
 
 <main id="main">
-<section class="hero" id="top">
+<section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="kicker">Headshots · Mississauga and across the GTA</p>
-      <h1>Headshots that look like you on a <em>good day.</em></h1>
-      <p class="lede">I bring a portable studio, lights and backdrop to your home or office. You get real photos of you, edited by hand and ready for LinkedIn, your website or your next job application.</p>
-      <div class="cta-row">
-        <a class="btn" href="#finder">Find my package</a>
-        <a class="btn line" href="#packages">See prices</a>
+      <p class="eyebrow" data-reveal><span class="dot"></span>Headshots · Mississauga and across the GTA</p>
+      <h1 data-reveal style="--d:1">Headshots that look like you on a <em>good day.</em></h1>
+      <p class="lede" data-reveal style="--d:2">I bring a portable studio, lights and backdrop to your home or office. You get real photos of you, edited by hand and ready for LinkedIn, your website or your next job application.</p>
+      <div class="cta-row" data-reveal style="--d:3">
+        <a class="btn btn-lg" href="book.html">Book a session <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn ghost btn-lg" href="packages.html#finder">Find my package</a>
       </div>
-      <dl class="facts">
+      <dl class="facts" data-reveal style="--d:4">
         <div><dt>From</dt><dd>$49</dd></div>
         <div><dt>Photos ready in</dt><dd>3 to 5 days</dd></div>
         <div><dt>Where</dt><dd>Your place</dd></div>
       </dl>
     </div>
-    <figure class="setup" aria-label="Drawing of the portable studio: a backdrop, a light and a camera">
-      <svg viewBox="0 0 420 360" role="img" aria-hidden="true">
-        <defs>
-          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff4e0" stop-opacity=".55"/><stop offset="1" stop-color="#fff4e0" stop-opacity="0"/></radialGradient>
-        </defs>
-        <g class="draw">
-          <!-- backdrop -->
-          <path d="M150 40 h170 v250 h-170z" class="paper"/>
-          <path d="M145 40 h180 M150 40 v-8 M320 40 v-8" />
-          <path d="M150 290 q85 22 170 0" />
-          <!-- stool -->
-          <path d="M215 250 h40 M222 250 l-8 52 M248 250 l8 52 M218 280 h34" />
-          <!-- light -->
-          <circle cx="85" cy="110" r="70" fill="url(#glow)" stroke="none"/>
-          <path d="M60 85 l46 0 l-8 46 l-30 0 z" class="fillw"/>
-          <path d="M83 131 v170 M83 301 l-26 22 M83 301 l26 22 M83 301 v24" />
-          <!-- camera on tripod -->
-          <path d="M345 170 h44 v28 h-44z" class="fillw"/>
-          <circle cx="356" cy="184" r="8" />
-          <path d="M367 198 v60 M367 258 l-20 66 M367 258 l20 66 M367 258 v66" />
-        </g>
-        <text x="235" y="345" class="label">about 10 × 10 ft is plenty</text>
-      </svg>
-      <figcaption>The whole studio fits in my car and sets up in about 15 minutes.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="finder-band" id="finder">
-  <div class="wrap">
-    <h2>Not sure which package?</h2>
-    <p class="sub">Two quick questions and I'll point you to one.</p>
-    <div class="finder" id="finderBox">
-      <fieldset class="q" id="q1">
-        <legend><span>1</span> What are the photos for?</legend>
-        <div class="opts">
-          <button type="button" data-q="use" data-v="student">A first job or school</button>
-          <button type="button" data-q="use" data-v="linkedin">LinkedIn or a job search</button>
-          <button type="button" data-q="use" data-v="brand">My website and social media</button>
-          <button type="button" data-q="use" data-v="pro">Realtor, coach or business owner</button>
-          <button type="button" data-q="use" data-v="team">My whole team</button>
-        </div>
-      </fieldset>
-      <fieldset class="q" id="q2" hidden>
-        <legend><span>2</span> How many photos would you use?</legend>
-        <div class="opts">
-          <button type="button" data-q="count" data-v="1">One good one</button>
-          <button type="button" data-q="count" data-v="few">A few to choose from</button>
-          <button type="button" data-q="count" data-v="set">A set, with different looks</button>
-        </div>
-      </fieldset>
-      <div class="pick" id="pick" hidden aria-live="polite"></div>
+    <div class="hero-visual" data-reveal style="--d:2">
+      <figure class="frame tilt" id="heroVisual">
+        <svg class="studio" viewBox="0 0 420 360" role="img" aria-label="Drawing of the portable studio: a backdrop, a light and a camera">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf9a" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf9a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c27a"/><stop offset=".5" stop-color="#ea6a43"/><stop offset="1" stop-color="#c8507e"/></linearGradient>
+            <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2422"/><stop offset="1" stop-color="#1a1615"/></linearGradient>
+          </defs>
+          <circle cx="85" cy="110" r="80" fill="url(#glow)" class="pulse"/>
+          <g class="draw">
+            <path d="M150 40 h170 v250 h-170z" fill="url(#paper)"/>
+            <path d="M145 40 h180 M150 40 v-8 M320 40 v-8"/>
+            <path d="M150 290 q85 22 170 0"/>
+            <path d="M215 250 h40 M222 250 l-8 52 M248 250 l8 52 M218 280 h34"/>
+            <path d="M60 85 l46 0 l-8 46 l-30 0 z" class="fillw"/>
+            <path d="M83 131 v170 M83 301 l-26 22 M83 301 l26 22 M83 301 v24"/>
+            <path d="M345 170 h44 v28 h-44z" class="fillw"/>
+            <circle cx="356" cy="184" r="8"/>
+            <path d="M367 198 v60 M367 258 l-20 66 M367 258 l20 66 M367 258 v66"/>
+          </g>
+          <text x="235" y="345" class="label">about 10 × 10 ft is plenty</text>
+        </svg>
+        <figcaption>The whole studio fits in my car and sets up in about 15 minutes.</figcaption>
+      </figure>
+      <div class="float-chip c1"><b>15 min</b><span>setup at your place</span></div>
+      <div class="float-chip c2"><span class="dot"></span>Edited by hand</div>
     </div>
   </div>
 </section>
 
-<section class="wrap" id="packages">
-  <div class="head-row">
-    <h2>Packages</h2>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>LinkedIn</span><i>✦</i><span>Résumés</span><i>✦</i><span>Realtor listings</span><i>✦</i><span>Speaker bios</span><i>✦</i><span>Company websites</span><i>✦</i><span>Team pages</span><i>✦</i><span>Personal brands</span><i>✦</i><span>Job applications</span><i>✦</i><span>LinkedIn</span><i>✦</i><span>Résumés</span><i>✦</i><span>Realtor listings</span><i>✦</i><span>Speaker bios</span><i>✦</i><span>Company websites</span><i>✦</i><span>Team pages</span><i>✦</i><span>Personal brands</span><i>✦</i><span>Job applications</span><i>✦</i></div></div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-reveal>How it works</p><h2 data-reveal style="--d:1">A studio session, <em>without the studio trip.</em></h2></div>
+      <a class="btn ghost" href="prepare.html" data-reveal>What to wear <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+    </div>
+    
+    <ol class="steps">
+      <li data-reveal><span class="num">01</span><b>Pick a time.</b> Send a request. I'll confirm by text or email.</li>
+      <li data-reveal style="--d:1"><span class="num">02</span><b>I come to you.</b> Home or office, anywhere in the GTA. Setup takes about 15 minutes.</li>
+      <li data-reveal style="--d:2"><span class="num">03</span><b>We shoot.</b> I'll tell you where to put your chin and hands. Most people relax after the first few frames.</li>
+      <li data-reveal style="--d:3"><span class="num">04</span><b>You get your photos.</b> We pick the best shots together, and the edited ones arrive in 3 to 5 days.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" data-reveal>Packages</p><h2 data-reveal style="--d:1">Clear prices, <em>from $49.</em></h2></div>
+      <a class="btn ghost" href="packages.html" data-reveal>Compare packages <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+    </div>
     <p class="offer-tag" id="offerTag" hidden>January pricing until Jan 10</p>
-  </div>
-  <p class="sub">Every session includes the studio setup, posing help as we go, and hand editing that keeps you looking like you.</p>
-  <div class="cards" id="cards"></div>
-  <p class="small muted">Need more photos from your session? Extra edited photos are $20 each.</p>
-</section>
-
-<section class="teams" id="teams">
-  <div class="wrap teams-in">
-    <div>
-      <h2>Team Day</h2>
-      <p class="lede">I set up one backdrop at your office and take everyone's headshot, one after another, so the whole team matches.</p>
-      <ul class="ticks">
-        <li>10 to 15 minutes per person</li>
-        <li>2 retouched photos each</li>
-        <li>Same backdrop and lighting for everyone</li>
-        <li>I need a space of about 10 by 10 feet</li>
-        <li>January Team Days run on Saturday mornings</li>
-      </ul>
-    </div>
-    <div class="team-calc" aria-labelledby="tcTitle">
-      <p class="tc-title" id="tcTitle">How many people?</p>
-      <div class="tc-row">
-        <button type="button" class="round" id="tMinus" aria-label="One fewer person">−</button>
-        <output id="tCount" aria-live="polite">6</output>
-        <button type="button" class="round" id="tPlus" aria-label="One more person">+</button>
-      </div>
-      <input type="range" id="tRange" min="3" max="12" value="6" aria-label="Number of people">
-      <div class="tc-out">
-        <div><span>Total</span><b id="tTotal">$450</b></div>
-        <div><span>Photos</span><b id="tPhotos">12</b></div>
-        <div><span>Time at your office</span><b id="tTime">about 1.5 hours</b></div>
-      </div>
-      <p class="small">$75 per person, 3 people minimum. One morning fits up to 12 people. For a bigger team, ask and I'll plan it with you.</p>
-      <a class="btn full" href="#book" id="tBook">Ask about a Team Day</a>
-    </div>
+    <div class="cards" id="cards"></div>
   </div>
 </section>
 
-<section class="wrap" id="how">
-  <h2>How a session goes</h2>
-  <ol class="steps">
-    <li><b>Pick a time.</b> Send a request below. I'll confirm by text or email.</li>
-    <li><b>I come to you.</b> Home or office, anywhere in the GTA. Setup takes about 15 minutes.</li>
-    <li><b>We shoot.</b> I'll tell you where to put your chin and hands. Most people relax after the first few frames.</li>
-    <li><b>You get your photos.</b> We pick the best shots together, and the edited ones arrive in 3 to 5 days.</li>
-  </ol>
-</section>
-
-<section class="prepare" id="prepare">
+<section class="section" id="workStrip" hidden>
   <div class="wrap">
-    <h2>What to wear</h2>
-    <p class="sub">Clothes make a bigger difference than anything else you control.</p>
-    <div class="tabs" role="tablist" aria-label="What to wear">
-      <button role="tab" id="w-wear" aria-controls="p-wear" aria-selected="true">Wear</button>
-      <button role="tab" id="w-skip" aria-controls="p-skip" aria-selected="false" tabindex="-1">Skip</button>
-      <button role="tab" id="w-bring" aria-controls="p-bring" aria-selected="false" tabindex="-1">Bring</button>
+    <div class="sec-head">
+      <div><p class="eyebrow" data-reveal>Recent work</p><h2 data-reveal style="--d:1">Real people, <em>real faces.</em></h2></div>
+      <a class="btn ghost" href="work.html" data-reveal>See all work <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
     </div>
-    <div class="panel" role="tabpanel" id="p-wear" aria-labelledby="w-wear">
-      <ul class="swatches">
-        <li><i style="--c:#2b3a55"></i>Solid colours. Navy, charcoal, deep green, burgundy and soft blues work on almost everyone.</li>
-        <li><i style="--c:#8a6f5a"></i>Something you'd wear to the job you want. A blazer if you'd wear one at work.</li>
-        <li><i style="--c:#c9b79c"></i>Necklines that frame your face. A collar or a simple crew or V neck.</li>
-        <li><i style="--c:#5d6b5b"></i>Clothes that fit well now and are ironed. The camera notices wrinkles.</li>
-      </ul>
-    </div>
-    <div class="panel" role="tabpanel" id="p-skip" aria-labelledby="w-skip" hidden>
-      <ul class="swatches">
-        <li><i class="x" style="--c:repeating-linear-gradient(45deg,#222 0 4px,#eee 4px 8px)"></i>Busy patterns and thin stripes. They shimmer on screen.</li>
-        <li><i class="x" style="--c:#e8e0d0"></i>Logos and big text on clothes.</li>
-        <li><i class="x" style="--c:#6aff3a"></i>Neon colours. They throw colour onto your skin.</li>
-        <li><i class="x" style="--c:#a7a7a7"></i>A brand-new haircut the day before. A week ahead is better.</li>
-      </ul>
-    </div>
-    <div class="panel" role="tabpanel" id="p-bring" aria-labelledby="w-bring" hidden>
-      <ul class="swatches">
-        <li><i style="--c:#141414"></i>1 or 2 tops for Starter, more for Personal Brand and Signature. Hang them up so they stay smooth.</li>
-        <li><i style="--c:#b8432f"></i>Glasses if you usually wear them. People should recognise you.</li>
-        <li><i style="--c:#d8cbb3"></i>A comb or brush, and anything you use to touch up.</li>
-        <li><i style="--c:#3c5a73"></i>A link to a headshot you like, if you have one in mind.</li>
-      </ul>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Why a photographer</p>
+    <h2 data-reveal style="--d:1">Why not an <em>AI headshot app?</em></h2>
+    <p class="sub" data-reveal style="--d:2">Apps charge about $35 and up, and they're quick. Here is what you get from a person with a camera instead.</p>
+    <div class="versus">
+      <div class="vs-col" data-reveal>
+        <h3>AI headshot app</h3>
+        <ul>
+          <li>Builds a new face from your selfies</li>
+          <li>Can change your features, teeth or hair</li>
+          <li>No one to tell you how to stand</li>
+          <li>Looks a little different from you in person</li>
+        </ul>
+      </div>
+      <div class="vs-col ours glow" data-reveal style="--d:1">
+        <h3>A1 Photography</h3>
+        <ul>
+          <li>Real photos of your real face</li>
+          <li>Editing that cleans up, without changing who you are</li>
+          <li>Posing help through the whole session</li>
+          <li>Looks like you when you walk into the interview</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="wrap" id="real">
-  <h2>Why not an AI headshot app?</h2>
-  <p class="sub">Apps charge about $35 and up, and they're quick. Here is what you get from a person with a camera instead.</p>
-  <div class="versus">
-    <div class="vs-col">
-      <h3>AI headshot app</h3>
-      <ul>
-        <li>Builds a new face from your selfies</li>
-        <li>Can change your features, teeth or hair</li>
-        <li>No one to tell you how to stand</li>
-        <li>Looks a little different from you in person</li>
-      </ul>
-    </div>
-    <div class="vs-col ours">
-      <h3>A1 Photography</h3>
-      <ul>
-        <li>Real photos of your real face</li>
-        <li>Editing that cleans up, without changing who you are</li>
-        <li>Posing help through the whole session</li>
-        <li>Looks like you when you walk into the interview</li>
-      </ul>
-    </div>
+<section class="section">
+  <div class="wrap">
+    <a class="team-teaser glow" href="teams.html" data-reveal>
+      <div>
+        <p class="eyebrow">For offices</p>
+        <h2>Team Day. <em>Everyone matches.</em></h2>
+        <p>One backdrop at your office, everyone's headshot one after another. $75 per person, 3 people minimum.</p>
+      </div>
+      <span class="btn">Plan a Team Day <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></span>
+    </a>
   </div>
 </section>
 
-<section class="wrap" id="work" hidden>
-  <h2>Recent work</h2>
-  <p class="sub">Shared with each client's permission.</p>
-  <div class="gallery" id="gallery"></div>
-</section>
-
-<section class="book-band" id="book">
-  <div class="wrap book-in">
-    <div class="book-intro">
-      <h2>Book a session</h2>
-      <p>Tell me what you'd like and when. I'll text or email you back to confirm a time.</p>
-      <p class="small">Prefer to chat first? Call or text <a href="tel:+14377274621">437-727-4621</a>.</p>
-      <p class="referral"><b>Send a friend.</b> When someone you referred books, you get a free extra edited photo.</p>
+<section class="section cta-section">
+  <div class="wrap">
+    <div class="cta-card" data-reveal>
+      <p class="eyebrow">Book a session</p>
+      <h2>Ready for a headshot <em>you'll actually use?</em></h2>
+      <p>Tell me what you'd like and when. I'll text or email you back to confirm a time. No payment now.</p>
+      <div class="cta-row">
+        <a class="btn" href="book.html">Book a session <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+        <a class="btn ghost" href="sms:+14377274621">Text 437-727-4621</a>
+      </div>
     </div>
-    <form class="book-form" id="bookForm" novalidate>
-      <label>Package
-        <select name="package" id="pkgSelect"></select>
-      </label>
-      <label id="peopleWrap" hidden>Number of people
-        <input name="people" type="number" min="3" max="40" value="6" inputmode="numeric">
-      </label>
-      <div class="row2">
-        <label>Where
-          <select name="where">
-            <option>At my home</option>
-            <option>At my office</option>
-            <option>Not sure yet</option>
-          </select>
-        </label>
-        <label>City or area<input name="area" placeholder="e.g. Mississauga, Oakville"></label>
-      </div>
-      <div class="row2">
-        <label>Preferred date<input name="date" type="date" id="dateIn"></label>
-        <label>Time of day
-          <select name="tod" id="todSel">
-            <option>Any time</option>
-            <option>Morning</option>
-            <option>Afternoon</option>
-            <option>Evening</option>
-          </select>
-        </label>
-      </div>
-      <label>Your name<input name="name" autocomplete="name"></label>
-      <div class="row2">
-        <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
-        <label>Email<input name="email" type="email" autocomplete="email"></label>
-      </div>
-      <label>Anything else? <span class="opt">(optional)</span><textarea name="notes" rows="3" placeholder="For example: for my LinkedIn, I'd like one outdoor shot"></textarea></label>
-      <p class="form-error" id="formError" role="alert"></p>
-      <button class="btn full" type="submit">Send request</button>
-      <p class="small muted">No payment now. I'll confirm the details with you first.</p>
-    </form>
-    <div class="sent" id="sent" hidden tabindex="-1">
-      <h3>Almost there</h3>
-      <p id="sentText"></p>
-      <div class="sent-actions" id="sentActions"></div>
-      <button type="button" class="linkish" id="again">Change something</button>
-    </div>
-  </div>
-</section>
-
-<section class="wrap" id="faq">
-  <h2>Questions</h2>
-  <div class="faq">
-    <details><summary>Where do you take the photos?</summary><p>At your home or office, anywhere in the Greater Toronto Area. I'm based in Mississauga. Personal Brand and Signature sessions also include an outdoor spot nearby.</p></details>
-    <details><summary>How much room do you need?</summary><p>A clear space of about 10 by 10 feet, like part of a living room, a boardroom or an empty office. I bring the backdrop and lights.</p></details>
-    <details><summary>When do I get my photos?</summary><p>Edited photos arrive in 3 to 5 days, sent as a download link.</p></details>
-    <details><summary>Can I get more photos than my package includes?</summary><p>Yes. Extra edited photos from your session are $20 each.</p></details>
-    <details><summary>I hate having my picture taken.</summary><p>Most people say that. I'll tell you exactly how to stand and where to look, and we keep going until you have a shot you like.</p></details>
-    <details><summary>Can my whole office do it on the same day?</summary><p>Yes, that's a Team Day. It's $75 per person with a 3-person minimum, and everyone gets the same backdrop and lighting so the photos match on your website.</p></details>
-    <details><summary>Will you put my photos online?</summary><p>Only if you say yes. Your photos are yours to use.</p></details>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div>
+    <div class="foot-brand">
       <p class="brand-foot">A1 Photography <em>GTA</em></p>
-      <p>Headshots at your home or office. Based in Mississauga.</p>
+      <p class="muted">Headshots at your home or office.<br>Based in Mississauga, working across the GTA.</p>
     </div>
     <div>
-      <p><a href="tel:+14377274621">437-727-4621</a><br><a href="mailto:contact@alimalikbusiness.ca">contact@alimalikbusiness.ca</a></p>
+      <p class="foot-h">Explore</p>
+      <ul class="foot-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="teams.html">Team Day</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="prepare.html">Your session</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Contact</p>
+      <ul class="foot-list">
+        <li><a href="tel:+14377274621">437-727-4621</a></li>
+        <li><a href="mailto:contact@alimalikbusiness.ca">contact@alimalikbusiness.ca</a></li>
+        <li><a href="book.html">Book a session</a></li>
+      </ul>
     </div>
   </div>
-  <p class="wrap small muted">© <span id="yr"></span> A1 Photography GTA</p>
+  <p class="wrap small muted foot-copy">© <span id="yr"></span> A1 Photography GTA</p>
 </footer>
 
 <div class="mobile-bar">
-  <a href="sms:+14377274621">Text</a>
-  <a class="btn" href="#book">Book a session</a>
+  <a class="btn ghost" href="sms:+14377274621">Text</a>
+  <a class="btn" href="book.html">Book a session</a>
 </div>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

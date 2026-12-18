@@ -36,59 +36,77 @@ const PACKAGES = [
     items: ["About an hour", "15 edited photos", "2 outfits", "Indoor and outdoor"] }
 ];
 
-/* Your photos. Put the files in assets/photos/ and list them here, newest first.
+/* Your photos. Put the files in assets/photos/ and list them here, best first.
+   The first one is the big photo on the home page; the next 4 with a headshot tag fill the home page strip.
    Only add photos of people who said yes to being shown on the website.
-   Example: { src: "assets/photos/realtor-oakville.jpg", alt: "Realtor in a navy blazer, studio backdrop" } */
-const PHOTOS = [];
+   tag is the filter it appears under on the Work page: "Studio", "Outdoor", "Editorial" or "Creative".
+   Example: { src: "assets/photos/realtor-oakville.jpg", alt: "Realtor in a navy blazer, studio backdrop", tag: "Studio" } */
+const PHOTOS = [
+  { src: "assets/photos/headshot6.jpg", alt: "Smiling woman with glasses in a pink blazer, warm string lights behind her", tag: "Outdoor" },
+  { src: "assets/photos/headshot12.jpg", alt: "Man in glasses and a dark overcoat holding a cologne bottle, soft window light", tag: "Editorial" },
+  { src: "assets/photos/headshot4.jpg", alt: "Smiling woman with glasses in a grey plaid blazer, arms crossed, light grey backdrop", tag: "Studio" },
+  { src: "assets/photos/headshot11.jpg", alt: "Man with curly hair looking up, golden light on his face, city buildings behind", tag: "Outdoor" },
+  { src: "assets/photos/headshot9.jpg", alt: "Woman in a cream scarf smiling and looking up, autumn leaves behind", tag: "Outdoor" },
+  { src: "assets/photos/headshot1.jpg", alt: "Smiling man in a navy blazer, arms crossed, white background", tag: "Studio" },
+  { src: "assets/photos/headshot5.jpg", alt: "Woman in a pink suit walking through a stone colonnade with hanging lights", tag: "Outdoor" },
+  { src: "assets/photos/headshot7.jpg", alt: "Black and white portrait of a smiling woman in glasses and a leather jacket", tag: "Editorial" },
+  { src: "assets/photos/headshot10.jpg", alt: "Woman in a cream scarf looking at the camera, autumn trees behind", tag: "Outdoor" },
+  { src: "assets/photos/headshot2.jpg", alt: "Woman with glasses in a grey plaid blazer, arms crossed, serious expression, light grey backdrop", tag: "Studio" },
+  { src: "assets/photos/headshot8.jpg", alt: "Woman sitting on steps covered in yellow autumn leaves, hands in her hair", tag: "Outdoor" },
+  { src: "assets/photos/art3.jpg", alt: "Close-up of a glowing yellow and green bubble cluster on black", tag: "Creative" },
+  { src: "assets/photos/art1.jpg", alt: "Close-up of blue bubbles in a glass bowl", tag: "Creative" },
+  { src: "assets/photos/art2.jpg", alt: "Close-up of green-lit bubbles in a glass bowl", tag: "Creative" }
+];
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const ARR = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg>';
 const today = new Date();
 const janOn = today <= new Date(CONFIG.januaryPricingUntil + "T23:59:59");
-$("#yr").textContent = today.getFullYear();
+const params = new URLSearchParams(location.search);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+if ($("#yr")) $("#yr").textContent = today.getFullYear();
 
 const pkg = id => {
   const p = PACKAGES.find(x => x.id === id);
   return janOn && p.jan ? { ...p, ...p.jan, base: p.price } : { ...p, base: p.price };
 };
+const bookHref = (id, people) => `book.html?pkg=${id}${people ? "&people=" + people : ""}`;
+
+/* ---------- header: glass on scroll, mobile menu ---------- */
+const header = $(".top");
+const onScroll = () => header && header.classList.toggle("scrolled", scrollY > 10);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const menuBtn = $("#menuBtn");
+if (menuBtn) {
+  const setMenu = open => {
+    document.body.classList.toggle("nav-open", open);
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+  $$("#nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+}
 
 /* ---------- package cards ---------- */
-if (janOn) $("#offerTag").hidden = false;
-$("#cards").innerHTML = PACKAGES.map(({ id }) => {
-  const p = pkg(id);
-  const cut = p.price !== p.base;
-  return `<article class="card" id="card-${id}">
-    <h3>${p.name}</h3>
-    <p class="who">${p.who}</p>
-    <p class="price">$${p.price}${cut ? `<s>$${p.base}</s>` : ""}</p>
-    <p class="was">${p.note && janOn ? p.note + " until Jan 10" : ""}</p>
-    <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
-    <a class="btn line" href="#book" data-book="${id}">Book ${p.name}</a>
-  </article>`;
-}).join("");
-
-/* ---------- booking form package list ---------- */
-const sel = $("#pkgSelect");
-sel.innerHTML = PACKAGES.map(({ id }) => { const p = pkg(id); return `<option value="${id}">${p.name}, $${p.price}</option>`; }).join("")
-  + `<option value="team">Team Day, $${CONFIG.teamRate} per person</option><option value="unsure">Not sure yet</option>`;
-sel.value = "starter";
-function choose(id, people) {
-  sel.value = id;
-  $("#peopleWrap").hidden = id !== "team";
-  if (people) $("#bookForm").elements.people.value = people;
-  const tod = $("#todSel");
-  [...tod.options].forEach(o => { o.hidden = o.disabled = id === "team" && (o.value === "Afternoon" || o.value === "Evening"); });
-  if (id === "team") { $("#bookForm").elements.where.value = "At my office"; tod.value = "Morning"; }
+const offerTag = $("#offerTag");
+if (offerTag && janOn) offerTag.hidden = false;
+if ($("#cards")) {
+  $("#cards").innerHTML = PACKAGES.map(({ id }, i) => {
+    const p = pkg(id);
+    const cut = p.price !== p.base;
+    return `<article class="card" id="card-${id}" data-reveal style="--d:${i}">
+      <h3>${p.name}</h3>
+      <p class="who">${p.who}</p>
+      <p class="price">$${p.price}${cut ? `<s>$${p.base}</s>` : ""}</p>
+      <p class="was">${p.note && janOn ? p.note + " until Jan 10" : ""}</p>
+      <ul>${p.items.map(t => `<li>${t}</li>`).join("")}</ul>
+      <a class="btn ghost full" href="${bookHref(id)}">Book ${p.name} ${ARR}</a>
+    </article>`;
+  }).join("");
 }
-sel.addEventListener("change", () => choose(sel.value));
-document.addEventListener("click", e => {
-  const a = e.target.closest("[data-book]");
-  if (a) choose(a.dataset.book);
-});
-/* Tomorrow in Toronto time, so the date picker is right after 7 PM too */
-const torontoToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(today);
-const tomorrow = new Date(torontoToday + "T12:00:00Z"); tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
-$("#dateIn").min = tomorrow.toISOString().slice(0, 10);
 
 /* ---------- package finder ---------- */
 const answers = {};
@@ -114,58 +132,71 @@ function showPick() {
   $$(".card").forEach(c => c.classList.toggle("hl", c.id === "card-" + id));
   const box = $("#pick");
   if (id === "team") {
-    box.innerHTML = `<div><h3>Team Day</h3><p>${REASON.team} Use the calculator below to see your total.</p></div>
-      <p class="price">$${CONFIG.teamRate}<small style="font-size:18px"> each</small></p>
-      <div class="acts"><a class="btn" href="#teams">See Team Day</a><button type="button" class="linkish" data-restart>Start over</button></div>`;
+    box.innerHTML = `<div><h3>Team Day</h3><p>${REASON.team} Use the calculator to see your total.</p></div>
+      <p class="price">$${CONFIG.teamRate}<small style="font-size:18px">each</small></p>
+      <div class="acts"><a class="btn" href="teams.html">See Team Day ${ARR}</a><button type="button" class="linkish" data-restart>Start over</button></div>`;
   } else {
     const p = pkg(id);
     const why = id !== FIRST_PICK[answers.use]
       ? (answers.count === "1" ? "You only need one photo, so a smaller package does the job." : "You want more photos, so this gives you room to choose.")
       : REASON[answers.use];
-    box.innerHTML = `<div><p class="small" style="opacity:.6;margin-bottom:4px">I'd suggest</p><h3>${p.name}</h3><p>${why} ${p.items.slice(0, 2).join(", ")}.</p></div>
+    box.innerHTML = `<div><p class="small muted" style="margin-bottom:4px">I'd suggest</p><h3>${p.name}</h3><p>${why} ${p.items.slice(0, 2).join(", ")}.</p></div>
       <p class="price">${p.price !== p.base ? `<s>$${p.base}</s>` : ""}$${p.price}</p>
-      <div class="acts"><a class="btn" href="#book" data-book="${id}">Book ${p.name}</a><button type="button" class="linkish" data-restart>Start over</button></div>`;
+      <div class="acts"><a class="btn" href="${bookHref(id)}">Book ${p.name} ${ARR}</a><button type="button" class="linkish" data-restart>Start over</button></div>`;
   }
   box.hidden = false;
 }
-$$(".opts button").forEach(b => b.addEventListener("click", () => {
-  answers[b.dataset.q] = b.dataset.v;
-  $$(`.opts button[data-q="${b.dataset.q}"]`).forEach(x => x.setAttribute("aria-pressed", x === b));
-  if (b.dataset.q === "use") {
-    if (b.dataset.v === "team") { $("#q2").hidden = true; delete answers.count; showPick(); }
-    else { $("#q2").hidden = false; if (answers.count) showPick(); else $("#pick").hidden = true; }
-  } else showPick();
-}));
-$("#finderBox").addEventListener("click", e => {
-  if (!e.target.matches("[data-restart]")) return;
-  for (const k in answers) delete answers[k];
-  $$(".opts button").forEach(x => x.setAttribute("aria-pressed", "false"));
-  $("#q2").hidden = true; $("#pick").hidden = true;
-  $$(".card").forEach(c => c.classList.remove("hl"));
-});
+if ($("#finderBox")) {
+  $$(".opts button").forEach(b => b.addEventListener("click", () => {
+    answers[b.dataset.q] = b.dataset.v;
+    $$(`.opts button[data-q="${b.dataset.q}"]`).forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (b.dataset.q === "use") {
+      if (b.dataset.v === "team") { $("#q2").hidden = true; delete answers.count; showPick(); }
+      else { $("#q2").hidden = false; if (answers.count) showPick(); else $("#pick").hidden = true; }
+    } else showPick();
+  }));
+  $("#finderBox").addEventListener("click", e => {
+    if (!e.target.matches("[data-restart]")) return;
+    for (const k in answers) delete answers[k];
+    $$(".opts button").forEach(x => x.setAttribute("aria-pressed", "false"));
+    $("#q2").hidden = true; $("#pick").hidden = true;
+    $$(".card").forEach(c => c.classList.remove("hl"));
+  });
+}
 
 /* ---------- team calculator ---------- */
-let people = 6;
-function team(n) {
-  people = Math.max(CONFIG.teamMinimum, Math.min(CONFIG.teamMorningMax, n));
-  $("#tCount").textContent = people;
-  $("#tRange").value = people;
-  $("#tTotal").textContent = "$" + (people * CONFIG.teamRate).toLocaleString("en-CA");
-  $("#tPhotos").textContent = people * 2;
-  const mins = people * 12.5 + 15;            // about 12 to 13 minutes each plus setup
-  const h = Math.round(mins / 30) / 2;          // round to the nearest half hour
-  $("#tTime").textContent = h < 1 ? "under an hour" : `about ${h} hour${h === 1 ? "" : "s"}`;
+if ($("#tRange")) {
+  let people = 6;
+  const range = $("#tRange");
+  range.max = CONFIG.teamMorningMax; range.min = CONFIG.teamMinimum;
+  const team = n => {
+    people = Math.max(CONFIG.teamMinimum, Math.min(CONFIG.teamMorningMax, n));
+    const out = $("#tCount");
+    if (out.textContent !== String(people)) { out.textContent = people; out.classList.remove("bump"); void out.offsetWidth; out.classList.add("bump"); }
+    range.value = people;
+    range.style.setProperty("--p", ((people - range.min) / (range.max - range.min)) * 100 + "%");
+    $("#tTotal").textContent = "$" + (people * CONFIG.teamRate).toLocaleString("en-CA");
+    $("#tPhotos").textContent = people * 2;
+    const mins = people * 12.5 + 15;            // about 12 to 13 minutes each plus setup
+    const h = Math.round(mins / 30) / 2;          // round to the nearest half hour
+    $("#tTime").textContent = h < 1 ? "under an hour" : `about ${h} hour${h === 1 ? "" : "s"}`;
+    $("#tBook").href = bookHref("team", people);
+  };
+  $("#tMinus").addEventListener("click", () => team(people - 1));
+  $("#tPlus").addEventListener("click", () => team(people + 1));
+  range.addEventListener("input", e => team(parseInt(e.target.value, 10)));
+  team(6);
 }
-$("#tMinus").addEventListener("click", () => team(people - 1));
-$("#tPlus").addEventListener("click", () => team(people + 1));
-$("#tRange").addEventListener("input", e => team(parseInt(e.target.value, 10)));
-$("#tBook").addEventListener("click", () => choose("team", people));
-team(6);
 
 /* ---------- what to wear tabs ---------- */
 const tabs = $$('[role="tab"]');
 function pickTab(t) {
-  tabs.forEach(b => { const on = b === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $("#" + b.getAttribute("aria-controls")).hidden = !on; });
+  tabs.forEach((b, i) => {
+    const on = b === t;
+    b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+    $("#" + b.getAttribute("aria-controls")).hidden = !on;
+    if (on) b.parentElement.style.setProperty("--i", i);
+  });
 }
 tabs.forEach((t, i) => {
   t.addEventListener("click", () => pickTab(t));
@@ -175,22 +206,114 @@ tabs.forEach((t, i) => {
   });
 });
 
-/* ---------- gallery ---------- */
+/* ---------- photos: hero, home strip, work gallery ---------- */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 if (PHOTOS.length) {
-  $("#work").hidden = false;
-  $("#gallery").innerHTML = PHOTOS.map((p, i) => `<button type="button" data-i="${i}" aria-label="Open photo: ${p.alt}"><img src="${p.src}" alt="${p.alt}" loading="lazy"></button>`).join("");
-  $("#gallery").addEventListener("click", e => {
+  const hv = $("#heroVisual");
+  if (hv) { hv.classList.add("photo"); hv.innerHTML = `<img src="${PHOTOS[0].src}" alt="${esc(PHOTOS[0].alt)}" fetchpriority="high">`; }
+  if ($("#workStrip")) {
+    const pick = PHOTOS.slice(1).filter(p => p.tag !== "Creative").slice(0, 4);
+    $("#workStrip").hidden = !pick.length;
+    $("#strip").innerHTML = pick.map((p, i) => `<a href="work.html" data-reveal style="--d:${i}" aria-label="See more work"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></a>`).join("");
+  }
+  if ($("#workEmpty")) $("#workEmpty").hidden = true;
+}
+if ($("#gallery") && PHOTOS.length) {
+  const gallery = $("#gallery");
+  gallery.innerHTML = PHOTOS.map((p, i) => `<button type="button" data-i="${i}" data-tag="${esc(p.tag || "")}" data-reveal style="--d:${i % 3}" aria-label="Open photo: ${esc(p.alt)}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></button>`).join("");
+  /* filter buttons, one per tag in use */
+  const tags = [...new Set(PHOTOS.map(p => p.tag).filter(Boolean))];
+  let shown = PHOTOS.map((_, i) => i);
+  if (tags.length > 1 && $("#filters")) {
+    const bar = $("#filters");
+    bar.hidden = false;
+    bar.innerHTML = ["All", ...tags].map(t => `<button type="button" class="chip" aria-pressed="${t === "All"}" data-f="${esc(t)}">${esc(t)}<span>${t === "All" ? PHOTOS.length : PHOTOS.filter(p => p.tag === t).length}</span></button>`).join("");
+    bar.addEventListener("click", e => {
+      const f = e.target.closest("[data-f]"); if (!f) return;
+      $$("[data-f]", bar).forEach(x => x.setAttribute("aria-pressed", x === f));
+      const t = f.dataset.f;
+      shown = PHOTOS.map((p, i) => i).filter(i => t === "All" || PHOTOS[i].tag === t);
+      $$("button", gallery).forEach(b => {
+        const on = t === "All" || b.dataset.tag === t;
+        b.hidden = !on;
+        if (on) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop", "in"); }
+      });
+    });
+  }
+  gallery.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    const p = PHOTOS[b.dataset.i];
+    let k = shown.indexOf(+b.dataset.i);
     const lb = document.createElement("div");
-    lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", p.alt);
-    lb.innerHTML = `<img src="${p.src}" alt="${p.alt}"><button type="button" aria-label="Close">×</button>`;
-    const close = () => { lb.remove(); b.focus(); document.removeEventListener("keydown", esc); };
-    const esc = e2 => { if (e2.key === "Escape") close(); };
-    lb.addEventListener("click", e2 => { if (e2.target === lb || e2.target.tagName === "BUTTON") close(); });
-    document.addEventListener("keydown", esc);
-    document.body.append(lb); lb.querySelector("button").focus();
+    lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
+    const many = shown.length > 1;
+    lb.innerHTML = `<img alt=""><p class="lb-count" aria-live="polite"></p><button type="button" class="lb-btn lb-close" aria-label="Close">×</button>`
+      + (many ? `<button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button><button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>` : "");
+    const img = lb.querySelector("img");
+    const show = n => {
+      k = (n + shown.length) % shown.length;
+      const p = PHOTOS[shown[k]];
+      img.src = p.src; img.alt = p.alt; lb.setAttribute("aria-label", p.alt);
+      lb.querySelector(".lb-count").textContent = `${k + 1} / ${shown.length}`;
+      img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+    };
+    const close = () => { lb.remove(); document.body.style.overflow = ""; b.focus(); document.removeEventListener("keydown", key); };
+    const key = e2 => { if (e2.key === "Escape") close(); if (many && e2.key === "ArrowRight") show(k + 1); if (many && e2.key === "ArrowLeft") show(k - 1); };
+    lb.addEventListener("click", e2 => {
+      if (e2.target === lb || e2.target.classList.contains("lb-close")) close();
+      else if (e2.target.classList.contains("lb-next")) show(k + 1);
+      else if (e2.target.classList.contains("lb-prev")) show(k - 1);
+    });
+    /* swipe on phones */
+    let sx = null;
+    lb.addEventListener("touchstart", e2 => { sx = e2.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", e2 => {
+      if (sx === null || !many) return;
+      const dx = e2.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) show(k + (dx < 0 ? 1 : -1));
+    });
+    document.addEventListener("keydown", key);
+    show(k); document.body.append(lb); document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus();
   });
+}
+
+/* ---------- scroll reveal ---------- */
+function watchReveal() {
+  const els = $$("[data-reveal]:not(.in)");
+  if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach(el => el.classList.add("in")); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+  els.forEach(el => io.observe(el));
+}
+watchReveal();
+
+/* ---------- pointer effects: glow that follows the cursor, magnetic buttons, hero tilt ---------- */
+if (finePointer && !reduceMotion) {
+  document.addEventListener("pointermove", e => {
+    const el = e.target.closest(".glow, .card");
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", e.clientX - r.left + "px");
+    el.style.setProperty("--my", e.clientY - r.top + "px");
+  }, { passive: true });
+  $$(".btn").forEach(b => {
+    if (b.classList.contains("full")) return;
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
+    });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+  });
+  const tilt = $(".tilt");
+  if (tilt) {
+    const box = tilt.parentElement;
+    box.addEventListener("pointermove", e => {
+      const r = box.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      tilt.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+    });
+    box.addEventListener("pointerleave", () => { tilt.style.transform = ""; });
+  }
 }
 
 /* ---------- send the request to your inbox ----------
@@ -215,13 +338,37 @@ async function sendOnline(subject, fromName, f) {
 }
 function busy(form, on) {
   const b = form.querySelector('button[type="submit"]');
-  if (!b.dataset.label) b.dataset.label = b.textContent;
-  b.disabled = on; b.textContent = on ? "Sending..." : b.dataset.label;
+  if (!b.dataset.label) b.dataset.label = b.innerHTML;
+  b.disabled = on; if (on) b.textContent = "Sending..."; else b.innerHTML = b.dataset.label;
+}
+
+/* ---------- booking form ---------- */
+const sel = $("#pkgSelect");
+function choose(id, people) {
+  sel.value = id;
+  $("#peopleWrap").hidden = id !== "team";
+  if (people) $("#bookForm").elements.people.value = people;
+  const tod = $("#todSel");
+  [...tod.options].forEach(o => { o.hidden = o.disabled = id === "team" && (o.value === "Afternoon" || o.value === "Evening"); });
+  if (id === "team") { $("#bookForm").elements.where.value = "At my office"; tod.value = "Morning"; }
+}
+if (sel) {
+  sel.innerHTML = PACKAGES.map(({ id }) => { const p = pkg(id); return `<option value="${id}">${p.name}, $${p.price}</option>`; }).join("")
+    + `<option value="team">Team Day, $${CONFIG.teamRate} per person</option><option value="unsure">Not sure yet</option>`;
+  const wanted = params.get("pkg");
+  const ok = [...sel.options].some(o => o.value === wanted);
+  const n = parseInt(params.get("people"), 10);
+  choose(ok ? wanted : "starter", wanted === "team" && n >= CONFIG.teamMinimum ? Math.min(n, CONFIG.teamMax) : 0);
+  sel.addEventListener("change", () => choose(sel.value));
+  /* Tomorrow in Toronto time, so the date picker is right after 7 PM too */
+  const torontoToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(today);
+  const tomorrow = new Date(torontoToday + "T12:00:00Z"); tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  $("#dateIn").min = tomorrow.toISOString().slice(0, 10);
 }
 
 /* ---------- booking request ---------- */
 const nice = iso => { const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" }); };
-$("#bookForm").addEventListener("submit", async e => {
+if ($("#bookForm")) $("#bookForm").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, v = n => (f.elements[n].value || "").trim();
   const id = v("package");
@@ -256,7 +403,7 @@ $("#bookForm").addEventListener("submit", async e => {
   }
   done("Your request is written. Send it by email or text and I'll get back to you to confirm.", [
     `<a class="btn full" href="mailto:${CONFIG.email}?${CONFIG.copyEmail ? `cc=${encodeURIComponent(CONFIG.copyEmail)}&` : ""}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">Send by email</a>`,
-    `<a class="btn line full" href="sms:${CONFIG.phone}?&body=${encodeURIComponent(body)}">Send by text</a>`
+    `<a class="btn ghost full" href="sms:${CONFIG.phone}?&body=${encodeURIComponent(body)}">Send by text</a>`
   ]);
 });
 function done(text, actions) {
@@ -265,4 +412,4 @@ function done(text, actions) {
   $("#sentActions").innerHTML = actions.join("");
   $("#sent").hidden = false; $("#sent").focus();
 }
-$("#again").addEventListener("click", () => { $("#sent").hidden = true; $("#bookForm").hidden = false; });
+if ($("#again")) $("#again").addEventListener("click", () => { $("#sent").hidden = true; $("#bookForm").hidden = false; });

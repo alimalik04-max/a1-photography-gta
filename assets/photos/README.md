@@ -6,4 +6,4 @@ Put portfolio photos here.
 4. Add each one to the PHOTOS list near the top of ../site.js with a short description, for example:
    { src: "assets/photos/realtor-oakville.jpg", alt: "Realtor in a navy blazer, grey studio backdrop" }
 
-The "Recent work" section stays hidden until the list has at least one photo.
+The first photo in the list becomes the big photo on the home page, so put your best one first. The Work page shows a "coming soon" note until the list has at least one photo.

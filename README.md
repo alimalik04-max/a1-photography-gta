@@ -1,19 +1,28 @@
 # A1 Photography GTA website
 
-One page site for A1 Photography GTA: headshots at the client's home or office, based in Mississauga.
+Website for A1 Photography GTA: headshots at the client's home or office, based in Mississauga.
 Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to see it.
 
 ## Files
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | All the words on the page |
-| `assets/style.css` | Colours, fonts and layout |
-| `assets/site.js` | Packages and prices, Team Day maths, portfolio list, booking form |
-| `assets/photos/` | Portfolio photos (empty for now, see the README inside) |
+| `index.html` | Home page |
+| `packages.html` | Packages, prices and the "Not sure which package?" finder |
+| `teams.html` | Team Day and its price calculator |
+| `work.html` | Portfolio (shows a "coming soon" note until photos are added) |
+| `prepare.html` | How a session goes and what to wear |
+| `faq.html` | Questions |
+| `book.html` | Booking form |
+| `404.html` | Page shown for a broken link |
+| `assets/style.css` | Colours, gradients, fonts, layout and animations |
+| `assets/site.js` | Packages and prices, Team Day maths, portfolio list, booking form, page effects |
+| `assets/photos/` | Portfolio photos (see the README inside) |
 | `assets/favicon.svg` | Browser tab icon |
 | `CNAME` | The web address GitHub Pages should use |
-| `404.html` | Page shown for a broken link |
+
+Every page repeats the same header, menu and footer. To change a menu link or the footer, change it on every page.
+Colours live at the top of `assets/style.css`: `--grad-btn` is the button gradient and `--grad-text` the gradient on headline words.
 
 ## Common changes
 
@@ -21,7 +30,7 @@ Open `assets/site.js`:
 
 - **Prices and what's included:** the `PACKAGES` list. The `jan` part of a package is the January deal (Starter gets 4 photos, Personal Brand is $159). After `januaryPricingUntil` (Jan 10, 2027) the page switches to the regular prices by itself.
 - **Team Day:** `teamRate`, `teamMinimum`, `teamMorningMax` (how many people the calculator goes up to, one morning) and `teamMax` (the most the booking form takes).
-- **Portfolio:** the `PHOTOS` list. The "Recent work" section only shows once there's at least one photo.
+- **Portfolio:** the `PHOTOS` list. The first photo replaces the studio drawing on the home page, the first four appear in "Recent work" on the home page, and all of them show on `work.html`.
 
 The package finder ("Not sure which package?") suggests exactly one package. Its rules are in `suggest()` in `site.js`.
 
@@ -54,6 +63,6 @@ This doesn't touch your Google Workspace email records.
 
 ## Before going live
 
-- The page has no client photos yet. The drawing of the studio stands in for now. Add photos only with each person's written yes.
+- The site has no client photos yet. The drawing of the studio stands in for now. Add photos only with each person's written yes.
 - Check the FAQ line "Will you put my photos online? Only if you say yes." matches how you work.
 - Check the referral line: a free extra edited photo when someone they referred books.
