@@ -36,10 +36,28 @@ const PACKAGES = [
     items: ["About an hour", "15 edited photos", "2 outfits", "Indoor and outdoor"] }
 ];
 
-/* Your photos. Put the files in assets/photos/ and list them here, newest first.
+/* Your photos. Put the files in assets/photos/ and list them here, best first.
+   The first one is the big photo on the home page; the next 4 with a headshot tag fill the home page strip.
    Only add photos of people who said yes to being shown on the website.
-   Example: { src: "assets/photos/realtor-oakville.jpg", alt: "Realtor in a navy blazer, studio backdrop" } */
-const PHOTOS = [];
+   tag is the filter it appears under on the Work page: "Studio", "Outdoor", "Editorial" or "Creative".
+   Example: { src: "assets/photos/realtor-oakville.jpg", alt: "Realtor in a navy blazer, studio backdrop", tag: "Studio" } */
+const PHOTOS = [
+  { src: "assets/photos/headshot6.jpg", alt: "Smiling woman with glasses in a pink blazer, warm string lights behind her", tag: "Outdoor" },
+  { src: "assets/photos/headshot12.jpg", alt: "Man in glasses and a dark overcoat holding a cologne bottle, soft window light", tag: "Editorial" },
+  { src: "assets/photos/headshot4.jpg", alt: "Smiling woman with glasses in a grey plaid blazer, arms crossed, light grey backdrop", tag: "Studio" },
+  { src: "assets/photos/headshot11.jpg", alt: "Man with curly hair looking up, golden light on his face, city buildings behind", tag: "Outdoor" },
+  { src: "assets/photos/headshot9.jpg", alt: "Woman in a cream scarf smiling and looking up, autumn leaves behind", tag: "Outdoor" },
+  { src: "assets/photos/headshot1.jpg", alt: "Smiling man in a navy blazer, arms crossed, white background", tag: "Studio" },
+  { src: "assets/photos/headshot5.jpg", alt: "Woman in a pink suit walking through a stone colonnade with hanging lights", tag: "Outdoor" },
+  { src: "assets/photos/headshot7.jpg", alt: "Black and white portrait of a smiling woman in glasses and a leather jacket", tag: "Editorial" },
+  { src: "assets/photos/headshot10.jpg", alt: "Woman in a cream scarf looking at the camera, autumn trees behind", tag: "Outdoor" },
+  { src: "assets/photos/headshot2.jpg", alt: "Woman with glasses in a grey plaid blazer, arms crossed, serious expression, light grey backdrop", tag: "Studio" },
+  { src: "assets/photos/headshot8.jpg", alt: "Woman sitting on steps covered in yellow autumn leaves, hands in her hair", tag: "Outdoor" },
+  { src: "assets/photos/headshot3.jpg", alt: "Wide shot of a woman with glasses in a grey plaid blazer against a light grey wall", tag: "Studio" },
+  { src: "assets/photos/art3.jpg", alt: "Close-up of a glowing yellow and green bubble cluster on black", tag: "Creative" },
+  { src: "assets/photos/art1.jpg", alt: "Close-up of blue bubbles in a glass bowl", tag: "Creative" },
+  { src: "assets/photos/art2.jpg", alt: "Close-up of green-lit bubbles in a glass bowl", tag: "Creative" }
+];
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -193,34 +211,69 @@ tabs.forEach((t, i) => {
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 if (PHOTOS.length) {
   const hv = $("#heroVisual");
-  if (hv) { hv.classList.add("photo"); hv.innerHTML = `<img src="${PHOTOS[0].src}" alt="${esc(PHOTOS[0].alt)}">`; }
+  if (hv) { hv.classList.add("photo"); hv.innerHTML = `<img src="${PHOTOS[0].src}" alt="${esc(PHOTOS[0].alt)}" fetchpriority="high">`; }
   if ($("#workStrip")) {
-    $("#workStrip").hidden = false;
-    $("#strip").innerHTML = PHOTOS.slice(0, 4).map(p => `<a href="work.html" data-reveal><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></a>`).join("");
+    const pick = PHOTOS.slice(1).filter(p => p.tag !== "Creative").slice(0, 4);
+    $("#workStrip").hidden = !pick.length;
+    $("#strip").innerHTML = pick.map((p, i) => `<a href="work.html" data-reveal style="--d:${i}" aria-label="See more work"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></a>`).join("");
   }
   if ($("#workEmpty")) $("#workEmpty").hidden = true;
 }
 if ($("#gallery") && PHOTOS.length) {
-  $("#gallery").innerHTML = PHOTOS.map((p, i) => `<button type="button" data-i="${i}" data-reveal style="--d:${i % 3}" aria-label="Open photo: ${esc(p.alt)}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></button>`).join("");
-  $("#gallery").addEventListener("click", e => {
+  const gallery = $("#gallery");
+  gallery.innerHTML = PHOTOS.map((p, i) => `<button type="button" data-i="${i}" data-tag="${esc(p.tag || "")}" data-reveal style="--d:${i % 3}" aria-label="Open photo: ${esc(p.alt)}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></button>`).join("");
+  /* filter buttons, one per tag in use */
+  const tags = [...new Set(PHOTOS.map(p => p.tag).filter(Boolean))];
+  let shown = PHOTOS.map((_, i) => i);
+  if (tags.length > 1 && $("#filters")) {
+    const bar = $("#filters");
+    bar.hidden = false;
+    bar.innerHTML = ["All", ...tags].map(t => `<button type="button" class="chip" aria-pressed="${t === "All"}" data-f="${esc(t)}">${esc(t)}<span>${t === "All" ? PHOTOS.length : PHOTOS.filter(p => p.tag === t).length}</span></button>`).join("");
+    bar.addEventListener("click", e => {
+      const f = e.target.closest("[data-f]"); if (!f) return;
+      $$("[data-f]", bar).forEach(x => x.setAttribute("aria-pressed", x === f));
+      const t = f.dataset.f;
+      shown = PHOTOS.map((p, i) => i).filter(i => t === "All" || PHOTOS[i].tag === t);
+      $$("button", gallery).forEach(b => {
+        const on = t === "All" || b.dataset.tag === t;
+        b.hidden = !on;
+        if (on) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop", "in"); }
+      });
+    });
+  }
+  gallery.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    let i = +b.dataset.i;
+    let k = shown.indexOf(+b.dataset.i);
     const lb = document.createElement("div");
     lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true");
-    const many = PHOTOS.length > 1;
-    lb.innerHTML = `<img alt=""><button type="button" class="lb-btn lb-close" aria-label="Close">×</button>`
+    const many = shown.length > 1;
+    lb.innerHTML = `<img alt=""><p class="lb-count" aria-live="polite"></p><button type="button" class="lb-btn lb-close" aria-label="Close">×</button>`
       + (many ? `<button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button><button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>` : "");
     const img = lb.querySelector("img");
-    const show = n => { i = (n + PHOTOS.length) % PHOTOS.length; img.src = PHOTOS[i].src; img.alt = PHOTOS[i].alt; lb.setAttribute("aria-label", PHOTOS[i].alt); img.style.animation = "none"; void img.offsetWidth; img.style.animation = ""; };
-    const close = () => { lb.remove(); b.focus(); document.removeEventListener("keydown", key); };
-    const key = e2 => { if (e2.key === "Escape") close(); if (many && e2.key === "ArrowRight") show(i + 1); if (many && e2.key === "ArrowLeft") show(i - 1); };
+    const show = n => {
+      k = (n + shown.length) % shown.length;
+      const p = PHOTOS[shown[k]];
+      img.src = p.src; img.alt = p.alt; lb.setAttribute("aria-label", p.alt);
+      lb.querySelector(".lb-count").textContent = `${k + 1} / ${shown.length}`;
+      img.style.animation = "none"; void img.offsetWidth; img.style.animation = "";
+    };
+    const close = () => { lb.remove(); document.body.style.overflow = ""; b.focus(); document.removeEventListener("keydown", key); };
+    const key = e2 => { if (e2.key === "Escape") close(); if (many && e2.key === "ArrowRight") show(k + 1); if (many && e2.key === "ArrowLeft") show(k - 1); };
     lb.addEventListener("click", e2 => {
       if (e2.target === lb || e2.target.classList.contains("lb-close")) close();
-      else if (e2.target.classList.contains("lb-next")) show(i + 1);
-      else if (e2.target.classList.contains("lb-prev")) show(i - 1);
+      else if (e2.target.classList.contains("lb-next")) show(k + 1);
+      else if (e2.target.classList.contains("lb-prev")) show(k - 1);
+    });
+    /* swipe on phones */
+    let sx = null;
+    lb.addEventListener("touchstart", e2 => { sx = e2.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", e2 => {
+      if (sx === null || !many) return;
+      const dx = e2.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) show(k + (dx < 0 ? 1 : -1));
     });
     document.addEventListener("keydown", key);
-    show(i); document.body.append(lb); lb.querySelector(".lb-close").focus();
+    show(k); document.body.append(lb); document.body.style.overflow = "hidden"; lb.querySelector(".lb-close").focus();
   });
 }
 
