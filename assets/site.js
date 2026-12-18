@@ -27,8 +27,8 @@ const PACKAGES = [
   { id: "quick", name: "Quick Headshot", price: 49, who: "Students, first jobs and job seekers",
     items: ["15 minutes", "1 edited photo", "One look, studio backdrop"] },
   { id: "starter", name: "Starter", price: 99, who: "LinkedIn, résumés and work profiles",
-    items: ["20 to 30 minutes", "3 edited photos", "Photos ready in 3 to 5 days"],
-    jan: { items: ["20 to 30 minutes", "4 edited photos", "Photos ready in 3 to 5 days"], note: "4 photos instead of 3" } },
+    items: ["20 to 30 minutes", "3 edited photos", "Ready in 3 to 5 days, same day possible"],
+    jan: { items: ["20 to 30 minutes", "4 edited photos", "Ready in 3 to 5 days, same day possible"], note: "4 photos instead of 3" } },
   { id: "brand", name: "Personal Brand", price: 179, who: "Your website, social media and speaker bios",
     items: ["45 to 60 minutes", "8 edited photos", "Indoor studio plus one outdoor spot"],
     jan: { price: 159, note: "$20 off" } },
@@ -390,6 +390,7 @@ if ($("#bookForm")) $("#bookForm").addEventListener("submit", async e => {
     `Name: ${v("name")}`,
     v("phone") ? `Phone: ${v("phone")}` : "",
     v("email") ? `Email: ${v("email")}` : "",
+    f.elements.sameday.checked ? "Delivery: I need my photos the same day" : "",
     v("notes") ? `Notes: ${v("notes")}` : ""
   ].filter(Boolean).join("\n");
   const subject = `Headshot booking: ${label.split(",")[0]}`;
