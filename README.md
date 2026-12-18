@@ -1,0 +1,59 @@
+# A1 Photography GTA website
+
+One page site for A1 Photography GTA: headshots at the client's home or office, based in Mississauga.
+Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to see it.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | All the words on the page |
+| `assets/style.css` | Colours, fonts and layout |
+| `assets/site.js` | Packages and prices, Team Day maths, portfolio list, booking form |
+| `assets/photos/` | Portfolio photos (empty for now, see the README inside) |
+| `assets/favicon.svg` | Browser tab icon |
+| `CNAME` | The web address GitHub Pages should use |
+| `404.html` | Page shown for a broken link |
+
+## Common changes
+
+Open `assets/site.js`:
+
+- **Prices and what's included:** the `PACKAGES` list. The `jan` part of a package is the January deal (Starter gets 4 photos, Personal Brand is $159). After `januaryPricingUntil` (Jan 10, 2027) the page switches to the regular prices by itself.
+- **Team Day:** `teamRate`, `teamMinimum`, `teamMorningMax` (how many people the calculator goes up to, one morning) and `teamMax` (the most the booking form takes).
+- **Portfolio:** the `PHOTOS` list. The "Recent work" section only shows once there's at least one photo.
+
+The package finder ("Not sure which package?") suggests exactly one package. Its rules are in `suggest()` in `site.js`.
+
+## Getting booking requests by email
+
+Every request can be emailed to contact@alimalikbusiness.ca the moment someone presses the button, through Web3Forms (free plan: 250 requests a month, no card needed).
+
+1. Go to web3forms.com and find the box that creates an access key.
+2. Enter contact@alimalikbusiness.ca and press the button.
+3. Open the email Web3Forms sends and copy the access key.
+4. Paste it between the quotes of `web3formsKey` near the top of `assets/site.js`, and do the same in the other site. One key works for both sites.
+5. Send yourself a test request from the live page and check that the email arrives (look in spam the first time).
+
+To send Nayalash a copy of every request too, he makes his own free key the same way with nayalash@alimalikbusiness.ca, and you paste it into `copyKey`. Your key decides what the visitor sees; his copy is extra. The "Send by email" fallback already copies him through `copyEmail`.
+
+The key is safe to have in the page. Until it is filled in, or if Web3Forms is ever down, the form falls back to "Send by email" and "Send by text" buttons that open the visitor's own email or text app.
+
+Backup option: a free Formspree form (50 requests a month). Paste its form address into `formEndpoint` and leave `web3formsKey` empty.
+
+## Putting it online
+
+The repository is public, so GitHub Pages hosts the site for free. Anyone can read these files, which hold only what the live site already shows.
+
+1. Settings → Pages → Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
+2. Settings → Pages → Custom domain: `photos.alimalikbusiness.ca`.
+3. At Porkbun, DNS for alimalikbusiness.ca, add a record: type `CNAME`, host `photos`, answer `alimalik04-max.github.io`.
+4. When the DNS check in Pages turns green, tick "Enforce HTTPS".
+
+This doesn't touch your Google Workspace email records.
+
+## Before going live
+
+- The page has no client photos yet. The drawing of the studio stands in for now. Add photos only with each person's written yes.
+- Check the FAQ line "Will you put my photos online? Only if you say yes." matches how you work.
+- Check the referral line: a free extra edited photo when someone they referred books.
