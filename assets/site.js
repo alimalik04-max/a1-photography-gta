@@ -53,7 +53,6 @@ const PHOTOS = [
   { src: "assets/photos/headshot10.jpg", alt: "Woman in a cream scarf looking at the camera, autumn trees behind", tag: "Outdoor" },
   { src: "assets/photos/headshot2.jpg", alt: "Woman with glasses in a grey plaid blazer, arms crossed, serious expression, light grey backdrop", tag: "Studio" },
   { src: "assets/photos/headshot8.jpg", alt: "Woman sitting on steps covered in yellow autumn leaves, hands in her hair", tag: "Outdoor" },
-  { src: "assets/photos/headshot3.jpg", alt: "Wide shot of a woman with glasses in a grey plaid blazer against a light grey wall", tag: "Studio" },
   { src: "assets/photos/art3.jpg", alt: "Close-up of a glowing yellow and green bubble cluster on black", tag: "Creative" },
   { src: "assets/photos/art1.jpg", alt: "Close-up of blue bubbles in a glass bowl", tag: "Creative" },
   { src: "assets/photos/art2.jpg", alt: "Close-up of green-lit bubbles in a glass bowl", tag: "Creative" }
