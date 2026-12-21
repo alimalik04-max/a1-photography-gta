@@ -34,6 +34,13 @@ Open `assets/site.js`:
 
 The package finder ("Not sure which package?") suggests exactly one package. Its rules are in `suggest()` in `site.js`.
 
+## Being found on Google
+
+- Each page's `<title>` and description (top of the `.html` file) are what Google usually shows in results.
+- `sitemap.xml` lists the pages for Google and `robots.txt` points to it. If you add or remove a page, change `sitemap.xml` too, and give a new page its own `<link rel="canonical">` address.
+- The block near the top of `index.html` that starts with `application/ld+json` tells Google the business name, phone, area and price. Keep it the same as the page and the Google Business Profile. Don't add reviews or a street address there.
+- `assets/icon-192.png` is the small icon Google can show beside the site.
+
 ## Getting booking requests by email
 
 Every request can be emailed to contact@alimalikbusiness.ca the moment someone presses the button, through Web3Forms (free plan: 250 requests a month, no card needed).
