@@ -37,22 +37,40 @@ const PACKAGES = [
 ];
 
 /* Your photos. Put the files in assets/photos/ and list them here, best first.
-   The first one is the big photo on the home page; the next 4 with a headshot tag fill the home page strip.
+   The first one is the big photo on the home page; the next 4 people photos (Studio, Outdoor, Editorial) fill the home page strip.
    Only add photos of people who said yes to being shown on the website.
-   tag is the filter it appears under on the Work page: "Studio", "Outdoor", "Editorial" or "Creative".
+   tag is the filter it appears under on the Work page: "Studio", "Outdoor", "Editorial", "Products", "Cars", "Street art" or "Creative".
    Example: { src: "assets/photos/realtor-oakville.jpg", alt: "Realtor in a navy blazer, studio backdrop", tag: "Studio" } */
 const PHOTOS = [
   { src: "assets/photos/headshot6.jpg", alt: "Smiling woman with glasses in a pink blazer, warm string lights behind her", tag: "Outdoor" },
   { src: "assets/photos/headshot12.jpg", alt: "Man in glasses and a dark overcoat holding a cologne bottle, soft window light", tag: "Editorial" },
   { src: "assets/photos/headshot4.jpg", alt: "Smiling woman with glasses in a grey plaid blazer, arms crossed, light grey backdrop", tag: "Studio" },
   { src: "assets/photos/headshot11.jpg", alt: "Man with curly hair looking up, golden light on his face, city buildings behind", tag: "Outdoor" },
+  { src: "assets/photos/portrait-graffiti-wall.jpg", alt: "Man with curly hair in a black top in front of a pink graffiti wall", tag: "Editorial" },
   { src: "assets/photos/headshot9.jpg", alt: "Woman in a cream scarf smiling and looking up, autumn leaves behind", tag: "Outdoor" },
   { src: "assets/photos/headshot1.jpg", alt: "Smiling man in a navy blazer, arms crossed, white background", tag: "Studio" },
   { src: "assets/photos/headshot5.jpg", alt: "Woman in a pink suit walking through a stone colonnade with hanging lights", tag: "Outdoor" },
+  { src: "assets/photos/portrait-red-cap-camera.jpg", alt: "Man in a red cap and sunglasses holding a camera, trees behind him", tag: "Outdoor" },
   { src: "assets/photos/headshot7.jpg", alt: "Black and white portrait of a smiling woman in glasses and a leather jacket", tag: "Editorial" },
   { src: "assets/photos/headshot10.jpg", alt: "Woman in a cream scarf looking at the camera, autumn trees behind", tag: "Outdoor" },
+  { src: "assets/photos/portrait-graffiti-profile.jpg", alt: "Man in profile leaning against a pink graffiti wall", tag: "Editorial" },
   { src: "assets/photos/headshot2.jpg", alt: "Woman with glasses in a grey plaid blazer, arms crossed, serious expression, light grey backdrop", tag: "Studio" },
   { src: "assets/photos/headshot8.jpg", alt: "Woman sitting on steps covered in yellow autumn leaves, hands in her hair", tag: "Outdoor" },
+  { src: "assets/photos/portrait-red-cap.jpg", alt: "Man in a red cap and red and white jersey standing in a park", tag: "Outdoor" },
+  { src: "assets/photos/product-watch-pink.jpg", alt: "Watch with a glowing pink face in the dark", tag: "Products" },
+  { src: "assets/photos/product-phone-blue.jpg", alt: "Blue iPhone standing in a soft spotlight", tag: "Products" },
+  { src: "assets/photos/product-drink.jpg", alt: "Glass of cola on ice against black", tag: "Products" },
+  { src: "assets/photos/product-watch-silver.jpg", alt: "Silver and gold wristwatch against black", tag: "Products" },
+  { src: "assets/photos/product-phone.jpg", alt: "iPhone standing on a black surface in soft light", tag: "Products" },
+  { src: "assets/photos/product-cologne.jpg", alt: "Guess cologne bottle in low light", tag: "Products" },
+  { src: "assets/photos/product-phone-side.jpg", alt: "iPhone lit from the side against black", tag: "Products" },
+  { src: "assets/photos/car-g-wagon.jpg", alt: "Black Mercedes G-Wagon parked at dusk", tag: "Cars" },
+  { src: "assets/photos/car-headlight.jpg", alt: "Car headlight glowing white and amber at night", tag: "Cars" },
+  { src: "assets/photos/car-grille.jpg", alt: "Close-up of a Mercedes grille and star badge", tag: "Cars" },
+  { src: "assets/photos/car-hood-star.jpg", alt: "Mercedes hood star on a white car, shallow focus", tag: "Cars" },
+  { src: "assets/photos/street-art-face.jpg", alt: "Colourful mural of a face in glasses on a brick wall", tag: "Street art" },
+  { src: "assets/photos/street-art-mural.jpg", alt: "Mural of two painted faces in green, pink and orange", tag: "Street art" },
+  { src: "assets/photos/street-art-tunnel.jpg", alt: "Black and white mural covering a dark tunnel", tag: "Street art" },
   { src: "assets/photos/art3.jpg", alt: "Close-up of a glowing yellow and green bubble cluster on black", tag: "Creative" },
   { src: "assets/photos/art1.jpg", alt: "Close-up of blue bubbles in a glass bowl", tag: "Creative" },
   { src: "assets/photos/art2.jpg", alt: "Close-up of green-lit bubbles in a glass bowl", tag: "Creative" }
@@ -212,7 +230,7 @@ if (PHOTOS.length) {
   const hv = $("#heroVisual");
   if (hv) { hv.classList.add("photo"); hv.innerHTML = `<img src="${PHOTOS[0].src}" alt="${esc(PHOTOS[0].alt)}" fetchpriority="high">`; }
   if ($("#workStrip")) {
-    const pick = PHOTOS.slice(1).filter(p => p.tag !== "Creative").slice(0, 4);
+    const pick = PHOTOS.slice(1).filter(p => ["Studio", "Outdoor", "Editorial"].includes(p.tag)).slice(0, 4);
     $("#workStrip").hidden = !pick.length;
     $("#strip").innerHTML = pick.map((p, i) => `<a href="work.html" data-reveal style="--d:${i}" aria-label="See more work"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></a>`).join("");
   }
