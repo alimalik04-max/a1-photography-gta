@@ -241,22 +241,25 @@ if ($("#gallery") && PHOTOS.length) {
   gallery.innerHTML = PHOTOS.map((p, i) => `<button type="button" data-i="${i}" data-tag="${esc(p.tag || "")}" data-reveal style="--d:${i % 3}" aria-label="Open photo: ${esc(p.alt)}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></button>`).join("");
   /* filter buttons, one per tag in use */
   const tags = [...new Set(PHOTOS.map(p => p.tag).filter(Boolean))];
+  const PEOPLE = ["Studio", "Outdoor", "Editorial"];
+  const fits = (tag, f) => f === "All" || (f === "People" ? PEOPLE.includes(tag) : tag === f);
   let shown = PHOTOS.map((_, i) => i);
   if (tags.length > 1 && $("#filters")) {
     const bar = $("#filters");
     bar.hidden = false;
-    bar.innerHTML = ["All", ...tags].map(t => `<button type="button" class="chip" aria-pressed="${t === "All"}" data-f="${esc(t)}">${esc(t)}<span>${t === "All" ? PHOTOS.length : PHOTOS.filter(p => p.tag === t).length}</span></button>`).join("");
+    bar.innerHTML = ["People", "All", ...tags].map(t => `<button type="button" class="chip" aria-pressed="false" data-f="${esc(t)}">${esc(t)}<span>${PHOTOS.filter(p => fits(p.tag, t)).length}</span></button>`).join("");
     bar.addEventListener("click", e => {
       const f = e.target.closest("[data-f]"); if (!f) return;
       $$("[data-f]", bar).forEach(x => x.setAttribute("aria-pressed", x === f));
       const t = f.dataset.f;
-      shown = PHOTOS.map((p, i) => i).filter(i => t === "All" || PHOTOS[i].tag === t);
+      shown = PHOTOS.map((p, i) => i).filter(i => fits(PHOTOS[i].tag, t));
       $$("button", gallery).forEach(b => {
-        const on = t === "All" || b.dataset.tag === t;
+        const on = fits(b.dataset.tag, t);
         b.hidden = !on;
         if (on) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop", "in"); }
       });
     });
+    $("[data-f=People]", bar).click(); // open on portraits; the rest is one tap away
   }
   gallery.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
