@@ -20,6 +20,7 @@ const CONFIG = {
   teamMorningMax: 12, // most people one Team Day morning fits (about 3 hours)
   teamMax: 40         // most people the booking form takes
 };
+const PHONE_OK = /^(?:\D*\d){7}/; // at least 7 digits, however they're written
 const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /* Packages. "jan" holds what changes until januaryPricingUntil. */
@@ -94,6 +95,9 @@ const pkg = id => {
 };
 const bookHref = (id, people) => `book.html?pkg=${id}${people ? "&people=" + people : ""}`;
 
+/* ---------- dated lines: hide one after its data-until day ---------- */
+$$("[data-until]").forEach(el => { if (today > new Date(el.dataset.until + "T23:59:59")) el.hidden = true; });
+
 /* ---------- header: glass on scroll, mobile menu ---------- */
 const header = $(".top");
 const onScroll = () => header && header.classList.toggle("scrolled", scrollY > 10);
@@ -101,14 +105,39 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
 const menuBtn = $("#menuBtn");
 if (menuBtn) {
   const setMenu = open => {
+    if (open) document.documentElement.style.setProperty("--menu-top", header.getBoundingClientRect().bottom + "px");
+    $$("main, .foot, .mobile-bar").forEach(el => { el.inert = open; }); // the page behind can't be reached while the menu covers it
     document.body.classList.toggle("nav-open", open);
     menuBtn.setAttribute("aria-expanded", open);
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   };
-  menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+  menuBtn.addEventListener("click", e => {
+    const open = menuBtn.getAttribute("aria-expanded") !== "true";
+    setMenu(open);
+    if (open && !e.detail) $("#nav a").focus(); // opened from the keyboard
+  });
   $$("#nav a").forEach(a => a.addEventListener("click", () => setMenu(false)));
-  addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("nav-open")) { setMenu(false); menuBtn.focus(); } });
+  matchMedia("(min-width: 901px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
 }
+
+/* ---------- phones: the bar at the bottom waits until you scroll, and stays off the booking page ---------- */
+const bar = $(".mobile-bar");
+if (bar) {
+  const setBar = () => bar.classList.toggle("away", !!$("#bookForm") || scrollY < 240);
+  bar.style.transition = "none"; // no slide on the first screen
+  addEventListener("scroll", setBar, { passive: true }); setBar();
+  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = ""; }));
+}
+
+/* ---------- computers without a texting app: a text link copies the number instead of doing nothing ---------- */
+if (finePointer && !/Mac|iPhone|iPad|Android/.test(navigator.userAgent)) document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="sms:"]');
+  if (!a || !navigator.clipboard) return;
+  e.preventDefault();
+  const spot = $("b", a) || a, was = spot.innerHTML, tell = t => { spot.textContent = t; setTimeout(() => { spot.innerHTML = was; }, 2500); };
+  navigator.clipboard.writeText("437-727-4621").then(() => tell("Number copied"), () => tell("437-727-4621"));
+});
 
 /* ---------- package cards ---------- */
 const offerTag = $("#offerTag");
@@ -148,6 +177,7 @@ function suggest() {
   if (count === "set" && (id === "quick" || id === "starter")) id = "brand";
   return id;
 }
+const bring = el => { const r = el.getBoundingClientRect(); if (r.bottom > innerHeight - 90) el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: r.height > innerHeight - 200 ? "start" : "center" }); };
 function showPick() {
   const id = suggest();
   $$(".card").forEach(c => c.classList.toggle("hl", c.id === "card-" + id));
@@ -175,6 +205,7 @@ if ($("#finderBox")) {
       if (b.dataset.v === "team") { $("#q2").hidden = true; delete answers.count; showPick(); }
       else { $("#q2").hidden = false; if (answers.count) showPick(); else $("#pick").hidden = true; }
     } else showPick();
+    bring($("#pick").hidden ? $("#q2") : $("#pick"));
   }));
   $("#finderBox").addEventListener("click", e => {
     if (!e.target.matches("[data-restart]")) return;
@@ -261,7 +292,7 @@ if ($("#gallery") && PHOTOS.length) {
       $$("button", gallery).forEach(b => {
         const on = fits(b.dataset.tag, t);
         b.hidden = !on;
-        if (on) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop", "in"); }
+        if (on) { b.classList.remove("pop", "wait"); void b.offsetWidth; b.classList.add("pop"); }
       });
     });
     $("[data-f=People]", bar).click(); // open on portraits; the rest is one tap away
@@ -303,15 +334,16 @@ if ($("#gallery") && PHOTOS.length) {
 }
 
 /* ---------- scroll reveal ---------- */
-function watchReveal() {
-  const els = $$("[data-reveal]:not(.in)");
-  if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach(el => el.classList.add("in")); return; }
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-  }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
-  els.forEach(el => io.observe(el));
-}
-watchReveal();
+/* What's on screen is there from the start. Only what's further down the page fades in. */
+(() => {
+  if (!("IntersectionObserver" in window) || reduceMotion) return;
+  const io = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target: el }) => {
+    if (!isIntersecting) return;
+    io.unobserve(el); el.classList.add("show"); el.classList.remove("wait");
+    setTimeout(() => el.classList.remove("show"), 1500);
+  }), { rootMargin: "0px 0px -6% 0px" });
+  $$("[data-reveal]").forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("wait"); io.observe(el); } });
+})();
 
 /* ---------- pointer effects: glow that follows the cursor, magnetic buttons, hero tilt ---------- */
 if (finePointer && !reduceMotion) {
@@ -353,11 +385,12 @@ async function sendOnline(subject, fromName, f) {
     const data = { subject, _subject: subject, from_name: fromName, name: f.name, phone: f.phone || "not given", message: f.body };
     if (key) data.access_key = key;
     if (f.email) { data.email = f.email; data.replyto = f.email; }
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000); // a stuck connection ends with the email and text buttons
     try {
-      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      const res = await fetch(url, { method: "POST", signal: stop.signal, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
       const out = await res.json().catch(() => ({}));
       return res.ok && out.success !== false;
-    } catch (_) { return false; }
+    } catch (_) { return false; } finally { clearTimeout(t); }
   };
   const results = await Promise.all(targets.map(post));
   return results[0]; // the first key (your inbox) decides; the copy is best effort
@@ -396,20 +429,38 @@ if (sel) {
 }
 
 /* ---------- booking request ---------- */
+/* the message shows right under the field it's about */
+function clearErrors() {
+  $$("#bookForm .field-hint").forEach(h => h.remove());
+  $$('#bookForm [aria-invalid="true"]').forEach(el => el.removeAttribute("aria-invalid"));
+  $("#formError").textContent = "";
+}
+function showError(name, text) {
+  const el = $("#bookForm").elements[name];
+  el.setAttribute("aria-invalid", "true");
+  el.closest("label").insertAdjacentHTML("beforeend", `<span class="field-hint">${text}</span>`);
+  $("#formError").textContent = text;
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+}
+if ($("#bookForm")) for (const kind of ["input", "change"]) $("#bookForm").addEventListener(kind, clearErrors);
 const nice = iso => { const d = new Date(iso + "T12:00:00"); return d.toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric" }); };
 if ($("#bookForm")) $("#bookForm").addEventListener("submit", async e => {
   e.preventDefault();
+  if (e.target.querySelector('[type="submit"]').disabled) return; // already sending
   const f = e.target, v = n => (f.elements[n].value || "").trim();
   const id = v("package");
   const label = sel.options[sel.selectedIndex].text;
   const n = parseInt(v("people"), 10);
-  const err = !v("name") ? "Please add your name." :
-    !v("phone") && !v("email") ? "Please add a phone number or email so I can confirm." :
-    v("email") && !EMAIL_OK.test(v("email")) ? "Please check your email address. It looks incomplete." :
-    id === "team" && !(n >= CONFIG.teamMinimum) ? `Team Days start at ${CONFIG.teamMinimum} people.` :
-    id === "team" && n > CONFIG.teamMax ? `For more than ${CONFIG.teamMax} people, please call or text so we can plan it together.` : "";
-  $("#formError").textContent = err;
-  if (err) return;
+  clearErrors();
+  const err = id === "team" && !(n >= CONFIG.teamMinimum) ? ["people", `Team Days start at ${CONFIG.teamMinimum} people.`] :
+    id === "team" && n > CONFIG.teamMax ? ["people", `For more than ${CONFIG.teamMax} people, please call or text so we can plan it together.`] :
+    v("date") && v("date") < $("#dateIn").min ? ["date", "Please pick a date from tomorrow on."] :
+    !v("name") ? ["name", "Please add your name."] :
+    !v("phone") && !v("email") ? ["phone", "Please add a phone number or email so I can confirm."] :
+    v("phone") && !PHONE_OK.test(v("phone")) ? ["phone", "Please check your phone number. It looks incomplete."] :
+    v("email") && !EMAIL_OK.test(v("email")) ? ["email", "Please check your email address. It looks incomplete."] : null;
+  if (err) return showError(...err);
   const when = v("date") ? `${nice(v("date"))}, ${v("tod").toLowerCase()}` : v("tod");
   const body = [
     "Hi, I'd like to book a headshot session.", "",
@@ -428,19 +479,21 @@ if ($("#bookForm")) $("#bookForm").addEventListener("submit", async e => {
   const sent = await sendOnline(subject, "A1 Photography website", { name: v("name"), phone: v("phone"), email: v("email"), body });
   busy(f, false);
   if (sent) {
-    done(`Thanks, ${v("name").split(" ")[0]}. I've got your request and will ${v("phone") ? "text" : "email"} you soon to confirm.`, []);
+    done("Request sent.", `Thanks, ${v("name").split(" ")[0]}. I've got your request and will ${v("phone") ? "text" : "email"} you soon to confirm.`, []);
     return;
   }
-  done("Your request is written. Send it by email or text and I'll get back to you to confirm.", [
+  done("Almost there.", "Your request is written. Send it by email or text and I'll get back to you to confirm.", [
     `<a class="btn full" href="mailto:${CONFIG.email}?${CONFIG.copyEmail ? `cc=${encodeURIComponent(CONFIG.copyEmail)}&` : ""}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">Send by email</a>`,
     `<a class="btn ghost full" href="sms:${CONFIG.phone}?&body=${encodeURIComponent(body)}">Send by text</a>`
   ]);
 });
-function done(text, actions) {
+function done(title, text, actions) {
+  $("#sent h2").textContent = title;
   $("#bookForm").hidden = true;
   $("#sentText").textContent = text;
   $("#sentActions").innerHTML = actions.join("");
-  $("#sent").hidden = false; $("#sent").focus();
+  $("#sent").hidden = false; $("#sent").focus({ preventScroll: true });
+  $("#sent").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
 }
 if ($("#again")) $("#again").addEventListener("click", () => { $("#sent").hidden = true; $("#bookForm").hidden = false; });
 
@@ -459,7 +512,7 @@ SiteSettings.start("a1", v => {
   const text = { from: "$" + Math.min(...PACKAGES.map(p => p.price)), team: "$" + CONFIG.teamRate, extra: "$" + CONFIG.extraPhoto, janEnds: janEnd() };
   $$("[data-set]").forEach(el => { el.textContent = text[el.dataset.set]; });
   if (offerTag) offerTag.hidden = !janOn;
-  if ($("#cards")) { showCards(); $$("#cards [data-reveal]").forEach(c => c.classList.add("in")); }
+  if ($("#cards")) { showCards(); }
   if ($("#pick") && !$("#pick").hidden) showPick();
   if (sel) { const kept = sel.value; fillPackages(); sel.value = kept; }
   showTeam();

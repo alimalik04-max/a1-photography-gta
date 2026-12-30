@@ -27,6 +27,8 @@ Colours live at the top of `assets/style.css`: `--grad-btn` is the button gradie
 
 ## Common changes
 
+**After changing any file in `assets/`, run `node tools/stamp.mjs`.** It updates the short code after each script and style address in the pages (`site.js?v=1a2b3c4d`), so a returning visitor never sees a new page with an old script.
+
 **Use the hub for prices, January pricing, the Team Day rate and the extra photo price.** The "Admin login" link at the bottom of every page opens it, and it's private to the owner's Claude account. The hub saves to a public Google Sheet, and `assets/settings.js` reads it when a page opens. If the sheet can't be read, the page uses the values in `assets/site.js`, so keep those close to the hub's. Add `?check=settings` to a page's address to see at the bottom whether it's connected. Page titles and Google descriptions still mention $49 and $75: change those in the `.html` files after a price change.
 
 For everything else, open `assets/site.js`:
