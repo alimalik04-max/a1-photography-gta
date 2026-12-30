@@ -31,6 +31,7 @@ img, svg { max-width: 100%; display: block; }
 a { color: inherit; }
 ::selection { background: rgba(232, 100, 60, .45); color: #fff; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.05; margin: 0 0 .45em; letter-spacing: -.015em; }
+h1, h2 { text-wrap: balance; } /* no single word left on its own line */
 h1 { font-size: clamp(46px, 7vw, 92px); }
 h2 { font-size: clamp(36px, 4.6vw, 60px); }
 h3 { font-size: 28px; }

@@ -104,6 +104,8 @@ const onScroll = () => header && header.classList.toggle("scrolled", scrollY > 1
 addEventListener("scroll", onScroll, { passive: true }); onScroll();
 const menuBtn = $("#menuBtn");
 if (menuBtn) {
+  /* turning a tablet swaps the row of links for the phone menu: don't let the closed menu flash on the way */
+  matchMedia("(max-width: 900px)").addEventListener("change", () => { const nav = $(".nav"); nav.style.transition = "none"; setTimeout(() => { nav.style.transition = ""; }, 60); });
   const setMenu = open => {
     if (open) document.documentElement.style.setProperty("--menu-top", header.getBoundingClientRect().bottom + "px");
     $$("main, .foot, .mobile-bar").forEach(el => { el.inert = open; }); // the page behind can't be reached while the menu covers it
