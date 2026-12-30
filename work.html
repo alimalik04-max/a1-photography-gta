@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=0dab0c15">
+<link rel="stylesheet" href="assets/style.css?v=c87c7ceb">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -38,6 +38,7 @@
       <a href="index.html">Home</a>
       <a href="packages.html">Packages</a>
       <a href="teams.html">Team Day</a>
+      <a href="passport-photos.html">Passport<span class="more"> photos</span></a>
       <a href="work.html" aria-current="page">Work</a>
       <a href="prepare.html">Your session</a>
       <a href="faq.html">Questions</a>
@@ -61,7 +62,23 @@
 <section class="section">
   <div class="wrap">
     <div class="filters" id="filters" role="group" aria-label="Filter photos" hidden></div>
-    <div class="gallery" id="gallery"></div>
+    <div class="gallery" id="gallery">
+      <button type="button" aria-label="Open photo: Smiling woman with glasses in a pink blazer, warm string lights behind her"><img src="assets/photos/headshot6.jpg" alt="Smiling woman with glasses in a pink blazer, warm string lights behind her" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Man in glasses and a dark overcoat holding a cologne bottle, soft window light"><img src="assets/photos/headshot12.jpg" alt="Man in glasses and a dark overcoat holding a cologne bottle, soft window light" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Smiling woman with glasses in a grey plaid blazer, arms crossed, light grey backdrop"><img src="assets/photos/headshot4.jpg" alt="Smiling woman with glasses in a grey plaid blazer, arms crossed, light grey backdrop" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Man with curly hair looking up, golden light on his face, city buildings behind"><img src="assets/photos/headshot11.jpg" alt="Man with curly hair looking up, golden light on his face, city buildings behind" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Man with curly hair in a black top in front of a pink graffiti wall"><img src="assets/photos/portrait-graffiti-wall.jpg" alt="Man with curly hair in a black top in front of a pink graffiti wall" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Woman in a cream scarf smiling and looking up, autumn leaves behind"><img src="assets/photos/headshot9.jpg" alt="Woman in a cream scarf smiling and looking up, autumn leaves behind" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Smiling man in a navy blazer, arms crossed, white background"><img src="assets/photos/headshot1.jpg" alt="Smiling man in a navy blazer, arms crossed, white background" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Woman in a pink suit walking through a stone colonnade with hanging lights"><img src="assets/photos/headshot5.jpg" alt="Woman in a pink suit walking through a stone colonnade with hanging lights" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Man in a red cap and sunglasses holding a camera, trees behind him"><img src="assets/photos/portrait-red-cap-camera.jpg" alt="Man in a red cap and sunglasses holding a camera, trees behind him" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Black and white portrait of a smiling woman in glasses and a leather jacket"><img src="assets/photos/headshot7.jpg" alt="Black and white portrait of a smiling woman in glasses and a leather jacket" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Woman in a cream scarf looking at the camera, autumn trees behind"><img src="assets/photos/headshot10.jpg" alt="Woman in a cream scarf looking at the camera, autumn trees behind" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Man in profile leaning against a pink graffiti wall"><img src="assets/photos/portrait-graffiti-profile.jpg" alt="Man in profile leaning against a pink graffiti wall" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Woman with glasses in a grey plaid blazer, arms crossed, serious expression, light grey backdrop"><img src="assets/photos/headshot2.jpg" alt="Woman with glasses in a grey plaid blazer, arms crossed, serious expression, light grey backdrop" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Woman sitting on steps covered in yellow autumn leaves, hands in her hair"><img src="assets/photos/headshot8.jpg" alt="Woman sitting on steps covered in yellow autumn leaves, hands in her hair" loading="lazy"></button>
+      <button type="button" aria-label="Open photo: Man in a red cap and red and white jersey standing in a park"><img src="assets/photos/portrait-red-cap.jpg" alt="Man in a red cap and red and white jersey standing in a park" loading="lazy"></button>
+    </div>
     <div class="empty glow" id="workEmpty" hidden>
       <h2>New sessions are <em>on their way.</em></h2>
       <p>Client photos are being added here, each one with the person's permission. In the meantime, ask and I'll send you samples.</p>
@@ -100,8 +117,11 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="packages.html">Packages</a></li>
         <li><a href="teams.html">Team Day</a></li>
+        <li><a href="passport-photos.html">Passport photos</a></li>
         <li><a href="work.html">Work</a></li>
         <li><a href="prepare.html">Your session</a></li>
+        <li><a href="photo-check.html">Free photo check</a></li>
+        <li><a href="team-plan.html">Team Day planner</a></li>
         <li><a href="faq.html">Questions</a></li>
       </ul>
     </div>
@@ -115,6 +135,7 @@
       </ul>
     </div>
   </div>
+  <p class="wrap small muted foot-guides"><b>Guides:</b> <a href="at-home-headshots.html">At-home headshots</a> · <a href="headshot-prices-mississauga.html">Headshot prices in Mississauga</a> · <a href="realtor-headshots.html">Realtor headshots</a></p>
   <p class="wrap small muted foot-copy">© <span id="yr"></span> A1 Photography GTA · <a href="https://claude.ai/artifact/STtDPhXVz4AJySXGXcRhHD#a1" rel="nofollow noopener" target="_blank">Admin login</a></p>
 </footer>
 
@@ -124,6 +145,7 @@
 </div>
 
 <script src="assets/settings.js?v=015d41a8" defer></script>
-<script src="assets/site.js?v=ee45633d" defer></script>
+<script src="assets/share.js?v=c0189996" defer></script>
+<script src="assets/site.js?v=30df0548" defer></script>
 </body>
 </html>

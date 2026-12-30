@@ -20,7 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=0dab0c15">
+<link rel="stylesheet" href="assets/style.css?v=c87c7ceb">
+<link rel="stylesheet" href="assets/extras.css?v=6c9ac398">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -38,6 +39,7 @@
       <a href="index.html">Home</a>
       <a href="packages.html">Packages</a>
       <a href="teams.html">Team Day</a>
+      <a href="passport-photos.html">Passport<span class="more"> photos</span></a>
       <a href="work.html">Work</a>
       <a href="prepare.html" aria-current="page">Your session</a>
       <a href="faq.html">Questions</a>
@@ -75,7 +77,41 @@
 <section class="section" id="wear">
   <div class="wrap">
     <p class="eyebrow" data-reveal>What to wear</p>
-    <h2 data-reveal style="--d:1">Dress for the job <em>you want.</em></h2>
+    <h2 data-reveal style="--d:1">Try it on <em>before the day.</em></h2>
+    <p class="sub" data-reveal style="--d:2">Tap what you're planning to wear. You'll see how it sits against the background, and what to change.</p>
+    <div class="wp glow" id="wp">
+      <div class="wp-look"><div id="wpArt"></div><div id="wpSay" class="wp-say" role="status"></div></div>
+      <div class="wp-set">
+        <div class="wp-mini" id="wpMini" aria-hidden="true"></div>
+        <p class="wp-l">What's the photo for?</p><div class="opts" id="wpJobs"></div>
+        <p class="wp-l">Outfit</p><div class="opts" id="wpTops"></div>
+        <p class="wp-l">Main colour</p><div class="opts" id="wpCols"></div>
+        <p class="wp-l">Pattern</p><div class="opts" id="wpPat"></div>
+        <p class="wp-l">Background</p><div class="opts" id="wpBack"></div>
+        <details class="wp-you"><summary>Make it look more like you</summary><div class="opts" id="wpTone"></div><div class="opts" id="wpHair"></div><p class="small muted">This changes only the drawing, not the advice.</p></details>
+        <div class="cta-row"><button type="button" class="btn ghost" id="wpSend">Send this to a friend</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="countdown">
+  <div class="wrap cd">
+    <div>
+      <p class="eyebrow" data-reveal>Getting ready</p>
+      <h2 data-reveal style="--d:1">Your week <em>before the shoot.</em></h2>
+      <p class="sub">Add your session date to see each day.</p>
+      <label class="cd-date">Session date <input type="date" id="cdDate"></label>
+      <div class="cta-row"><button type="button" class="btn ghost" id="cdCopy">Copy the list</button></div>
+    </div>
+    <ol class="cd-list" id="cdList"></ol>
+  </div>
+</section>
+
+<section class="section" id="list">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Wear, skip, bring</p>
+    <h2 data-reveal style="--d:1">The short list, <em>to keep.</em></h2>
     <div class="wear glow" data-reveal style="--d:2">
       <div class="tabs" role="tablist" aria-label="What to wear">
         <span class="tab-ind" aria-hidden="true"></span>
@@ -148,8 +184,11 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="packages.html">Packages</a></li>
         <li><a href="teams.html">Team Day</a></li>
+        <li><a href="passport-photos.html">Passport photos</a></li>
         <li><a href="work.html">Work</a></li>
         <li><a href="prepare.html">Your session</a></li>
+        <li><a href="photo-check.html">Free photo check</a></li>
+        <li><a href="team-plan.html">Team Day planner</a></li>
         <li><a href="faq.html">Questions</a></li>
       </ul>
     </div>
@@ -163,6 +202,7 @@
       </ul>
     </div>
   </div>
+  <p class="wrap small muted foot-guides"><b>Guides:</b> <a href="at-home-headshots.html">At-home headshots</a> · <a href="headshot-prices-mississauga.html">Headshot prices in Mississauga</a> · <a href="realtor-headshots.html">Realtor headshots</a></p>
   <p class="wrap small muted foot-copy">© <span id="yr"></span> A1 Photography GTA · <a href="https://claude.ai/artifact/STtDPhXVz4AJySXGXcRhHD#a1" rel="nofollow noopener" target="_blank">Admin login</a></p>
 </footer>
 
@@ -172,6 +212,9 @@
 </div>
 
 <script src="assets/settings.js?v=015d41a8" defer></script>
-<script src="assets/site.js?v=ee45633d" defer></script>
+<script src="assets/share.js?v=c0189996" defer></script>
+<script src="assets/site.js?v=30df0548" defer></script>
+<script src="assets/figure.js?v=fe1e23db" defer></script>
+<script src="assets/wear.js?v=ac3215b2" defer></script>
 </body>
 </html>

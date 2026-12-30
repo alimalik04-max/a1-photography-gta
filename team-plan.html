@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team headshot day planner | A1 Photography GTA</title>
+<meta name="description" content="Plan office headshots in two minutes: the total cost, a timetable for the morning, and a note ready to send your team. Mississauga and across the GTA.">
+<meta name="theme-color" content="#0c0a09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Team headshot day planner | A1 Photography GTA">
+<meta property="og:url" content="https://photos.alimalikbusiness.ca/team-plan.html">
+<meta property="og:image" content="https://photos.alimalikbusiness.ca/assets/share-plan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="A1 Photography GTA">
+<meta property="og:description" content="Plan office headshots in two minutes: the total cost, a timetable for the morning, and a note ready to send your team. Mississauga and across the GTA.">
+<link rel="canonical" href="https://photos.alimalikbusiness.ca/team-plan.html">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=c87c7ceb">
+<link rel="stylesheet" href="assets/extras.css?v=6c9ac398">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="plan">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="A1 Photography GTA, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="2.2" fill="#e8643c"/></svg>
+      <span>A1 Photography <em>GTA</em></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="packages.html">Packages</a>
+      <a href="teams.html">Team Day</a>
+      <a href="passport-photos.html">Passport<span class="more"> photos</span></a>
+      <a href="work.html">Work</a>
+      <a href="prepare.html">Your session</a>
+      <a href="faq.html">Questions</a>
+      <a class="nav-book" href="book.html">Book a session</a>
+    </nav>
+    <a class="btn btn-sm top-book" href="book.html">Book <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero tp-hero no-print">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot"></span>Team Day planner</p>
+    <h1 id="tpTitle">Plan a Team Day <em>in two minutes.</em></h1>
+    <p class="lede">Everything to get it approved and running: the cost, a timetable, and a note to send your team. No form to fill in first.</p>
+    <form class="tp-form glow" id="tpForm">
+      <div class="tp-count"><span>People</span><div><button type="button" class="round" id="tpMinus" aria-label="One fewer person">−</button><output id="tpN" aria-live="polite">8</output><button type="button" class="round" id="tpPlus" aria-label="One more person">+</button></div><input type="range" id="tpRange" min="3" max="12" value="8" aria-label="Number of people"></div>
+      <label>Company name <span class="opt">(optional)</span><input name="office" maxlength="44" autocomplete="organization"></label>
+      <label>Date <span class="opt">(optional)</span><input name="date" type="date"></label>
+      <label>First person at<select name="start"><option value="8:30">8:30 AM</option><option value="9:00">9:00 AM</option><option value="9:30">9:30 AM</option><option value="10:00">10:00 AM</option></select></label>
+      <p class="tp-note" id="tpDateNote" role="status"></p>
+    </form>
+    <div class="tp-out"><div><span>Total</span><b id="tpTotal">$600</b><small id="tpEach">$75 each</small></div><div><span>Edited photos</span><b id="tpPhotos">16</b><small>2 for each person</small></div><div><span>Finished by</span><b id="tpEnd">10:40 AM</b><small>10 to 15 minutes each</small></div></div>
+  </div>
+</section>
+
+<section class="section tight-a no-print">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Your team page</p><h2>From mixed snapshots <em>to one team.</em></h2></div>
+      <div class="opts" role="group" aria-label="Show the team page"><button type="button" class="chip" data-after="false" aria-pressed="true">Everyone's own photo</button><button type="button" class="chip" data-after="true" aria-pressed="false">After a Team Day</button></div></div>
+    <div class="tp-faces" id="tpFaces" aria-hidden="true"></div>
+    <p class="small muted">A drawing to show the idea. The same backdrop, light and crop for everyone is what makes the difference.</p>
+  </div>
+</section>
+
+<section class="section tp-sheet" id="timetable">
+  <div class="wrap tp-two">
+    <div>
+      <p class="eyebrow no-print">Timetable</p>
+      <h2>The morning, <em>minute by minute.</em></h2>
+      <p class="tp-when" id="tpWhen"></p>
+      <table class="tp-table"><tbody id="tpRows"></tbody></table>
+      <p class="small tp-foot">A1 Photography GTA · 437-727-4621 · photos.alimalikbusiness.ca/team-plan.html</p>
+      <div class="cta-row no-print"><button type="button" class="btn ghost" id="tpPrint">Print the timetable</button></div>
+    </div>
+    <div class="no-print">
+      <p class="eyebrow">Note to your team</p>
+      <h2>Ready <em>to send.</em></h2>
+      <textarea id="tpMail" rows="19" aria-label="Note to your team"></textarea>
+      <div class="cta-row"><button type="button" class="btn ghost" id="tpCopy">Copy the note</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight-a no-print">
+  <div class="wrap">
+    <p class="eyebrow">What I need from you</p>
+    <ol class="steps steps-3">
+      <li><span class="num">01</span><b>A room of about 10 by 10 feet.</b> A boardroom or an empty office works. I bring the backdrop and lights.</li>
+      <li><span class="num">02</span><b>Names on the timetable.</b> Put people who are in meetings first, and leave the last spot for anyone who runs late.</li>
+      <li><span class="num">03</span><b>One person to say yes.</b> Send them this plan. It has the total and the time it takes, so there's nothing left to ask.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section cta-section no-print">
+  <div class="wrap">
+    <div class="cta-card">
+      <p class="eyebrow">Does this look right?</p>
+      <h2>Send the plan, <em>or ask for the day.</em></h2>
+      <p>I'll text or email you back to confirm. No payment now.</p>
+      <div class="cta-row"><a class="btn" id="tpBook" href="book.html?pkg=team">Ask about this day</a><button type="button" class="btn ghost" id="tpSend">Send this plan to someone</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="brand-foot">A1 Photography <em>GTA</em></p>
+      <p class="muted">Headshots at your home or office.<br>Based in Mississauga, working across the GTA.</p>
+    </div>
+    <div>
+      <p class="foot-h">Explore</p>
+      <ul class="foot-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="teams.html">Team Day</a></li>
+        <li><a href="passport-photos.html">Passport photos</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="prepare.html">Your session</a></li>
+        <li><a href="photo-check.html">Free photo check</a></li>
+        <li><a href="team-plan.html">Team Day planner</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Contact</p>
+      <ul class="foot-list">
+        <li><a href="tel:+14377274621">437-727-4621</a></li>
+        <li><a href="mailto:contact@alimalikbusiness.ca">contact@alimalikbusiness.ca</a></li>
+        <li><a href="https://www.facebook.com/share/18omPXefNU/" target="_blank" rel="noopener">A1 Photography GTA on Facebook</a></li>
+        <li><a href="book.html">Book a session</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap small muted foot-guides"><b>Guides:</b> <a href="at-home-headshots.html">At-home headshots</a> · <a href="headshot-prices-mississauga.html">Headshot prices in Mississauga</a> · <a href="realtor-headshots.html">Realtor headshots</a></p>
+  <p class="wrap small muted foot-copy">© <span id="yr"></span> A1 Photography GTA · <a href="https://claude.ai/artifact/STtDPhXVz4AJySXGXcRhHD#a1" rel="nofollow noopener" target="_blank">Admin login</a></p>
+</footer>
+
+<div class="mobile-bar" role="region" aria-label="Quick contact">
+  <a class="btn ghost" href="sms:+14377274621">Text</a>
+  <a class="btn" href="book.html">Book a session</a>
+</div>
+
+<script src="assets/settings.js?v=015d41a8" defer></script>
+<script src="assets/share.js?v=c0189996" defer></script>
+<script src="assets/site.js?v=30df0548" defer></script>
+<script src="assets/figure.js?v=fe1e23db" defer></script>
+<script src="assets/team-plan.js?v=66a1307a" defer></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* The guide pages: prices compared, at-home headshots, realtor headshots. Colours and fonts come from style.css. */
+.tight-top { padding-top: 0; }
+.page-hero .eyebrow a { color: inherit; text-underline-offset: 4px; }
+.page-hero h1 { max-width: 17ch; }
+.scroll-x { overflow-x: auto; margin: 6px 0 18px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.02); }
+.tbl { border-collapse: collapse; width: 100%; min-width: 620px; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 16px 20px; border-bottom: 1px solid var(--line); font-weight: 400; }
+.tbl tr:last-child th, .tbl tr:last-child td { border-bottom: 0; }
+.tbl thead th { font-size: 14px; color: var(--mute); } .tbl tbody th { font-weight: 600; } .tbl tbody th a { font-size: 14.5px; font-weight: 400; color: var(--amber); display: inline-block; padding: 4px 0; }
+.tbl b { font-family: var(--serif); font-weight: 400; font-size: 25px; color: var(--amber); } .tbl .us { background: rgba(232,100,60,.13); }
+.small a, .wide a, .sub a, .ticks a { color: var(--amber); text-underline-offset: 3px; }
+.ticks { max-width: 860px; } .ticks li { align-items: flex-start; } .ticks li::before { margin-top: 2px; }
+.wide { max-width: 72ch; } .gap { margin-top: 52px; }
+.features.two-up { grid-template-columns: 1fr 1fr; } .features .btn { margin-top: 22px; } .feature h3:first-child { margin-top: 0; }
+.checks { margin: 0; padding: 0; list-style: none; counter-reset: c; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.checks li { counter-increment: c; position: relative; padding: 20px 22px 20px 66px; border-radius: 18px; background: rgba(255,255,255,.03); border: 1px solid var(--line); color: #d4ccc1; } .checks li::before { content: counter(c); position: absolute; left: 24px; top: 14px; font-family: var(--serif); font-size: 32px; line-height: 1.2; color: var(--amber); } .checks b { color: var(--text); }
+
+/* compare tool */
+.opts.nums { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 420px; } .opts.nums .chip { padding-inline: 6px; } .finder h2 { margin-bottom: 26px; } .finder .q legend { font-size: 17px; } .chip { min-height: 46px; }
+.ranks { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+.ranks li { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; align-items: center; padding: 14px 20px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.ranks b { font-weight: 600; } .ranks .p { font-family: var(--serif); font-size: 32px; line-height: 1; grid-row: span 2; } .ranks span { color: var(--mute); font-size: 15px; } .ranks .us { border-color: rgba(246,194,122,.5); background: rgba(232,100,60,.15); } .ranks .us .p { color: var(--amber); } .ranks .us span { color: #d4ccc1; }
+#priceOut p { margin: 16px 0 0; color: #d4ccc1; }
+
+/* room checker */
+.room { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 4vw, 60px); align-items: center; padding: clamp(26px, 4vw, 52px); border-radius: 30px; background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); border: 1px solid var(--line-2); }
+.rng { display: block; } .rng span { display: flex; justify-content: space-between; margin-bottom: 8px; } .rng b { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1; color: var(--amber); }
+.verdict { margin: 0; padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,.05); border-left: 4px solid var(--amber); } .verdict.no { border-color: var(--ember); } .verdict.yes { border-color: #7fb48f; }
+#roomPlan { width: 100%; height: auto; }
+#rpRoom { fill: rgba(255,255,255,.04); stroke: var(--text); stroke-width: 2.5; } #rpNeed { fill: rgba(246,194,122,.1); stroke: var(--amber); stroke-width: 1.5; stroke-dasharray: 6 6; }
+#rpKit .drop { fill: var(--text); } #rpKit .you { fill: var(--ember); } #rpKit .cam { fill: var(--amber); } #rpKit .light { fill: #d4ccc1; } #rpText { fill: var(--mute); font: 15px var(--sans); text-anchor: middle; }
+
+/* shot list */
+.shotlist { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; } .shotlist li { padding: 18px 22px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); } .shotlist b { display: block; font-size: 18px; } .shotlist span { color: #cfc7bc; }
+.shotpick { margin: 22px 0 18px; color: #d4ccc1; } .shotpick a { color: var(--amber); }
+
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 900px) { .room, .features.two-up, .checks { grid-template-columns: 1fr; } #roomPlan { max-width: 380px; margin-inline: auto; } }
+@media (max-width: 560px) { .ranks .p { font-size: 27px; } .ranks li { padding: 14px 16px; }
+  .tbl { min-width: 0; } .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .tbl, .tbl tbody, .tbl tr, .tbl th, .tbl td { display: block; } .tbl tbody tr { padding: 16px 18px; border-bottom: 1px solid var(--line); } .tbl tbody tr:last-child { border: 0; } .tbl tbody th, .tbl tbody td { border: 0; padding: 2px 0; } .tbl td { color: #cfc7bc; } }

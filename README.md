@@ -10,6 +10,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 | `index.html` | Home page |
 | `packages.html` | Packages, prices and the "Not sure which package?" finder |
 | `teams.html` | Team Day and its price calculator |
+| `passport-photos.html` | Passport photos at home: rules, price and the "Ask about a visit" form |
 | `work.html` | Portfolio (shows a "coming soon" note until photos are added) |
 | `prepare.html` | How a session goes and what to wear |
 | `faq.html` | Questions |
@@ -25,6 +26,14 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 Every page repeats the same header, menu and footer. To change a menu link or the footer, change it on every page.
 Colours live at the top of `assets/style.css`: `--grad-btn` is the button gradient and `--grad-text` the gradient on headline words.
 
+## Guide pages
+
+- `at-home-headshots.html`: At-home headshots
+- `headshot-prices-mississauga.html`: Headshot prices in Mississauga
+- `realtor-headshots.html`: Realtor headshots
+
+Their look and tools are in `assets/guides.css` and `assets/guides.js`. Other photographers' prices are typed in twice and dated, in the page's table and in `OTHERS` at the top of `assets/guides.js`. Read them again every few months and change the date. A1's own prices follow the hub. If you change `PACKAGES` or the first photos in `assets/site.js`, change the copies written in `index.html`, `packages.html` and `work.html` too.
+
 ## Common changes
 
 **After changing any file in `assets/`, run `node tools/stamp.mjs`.** It updates the short code after each script and style address in the pages (`site.js?v=1a2b3c4d`), so a returning visitor never sees a new page with an old script.
@@ -38,6 +47,20 @@ For everything else, open `assets/site.js`:
 - **Portfolio:** the `PHOTOS` list. The first photo replaces the studio drawing on the home page, the first four appear in "Recent work" on the home page, and all of them show on `work.html`.
 
 The package finder ("Not sure which package?") suggests exactly one package. Its rules are in `suggest()` in `site.js`.
+
+## Photo check, outfit planner and Team Day plan
+
+- **Photo check (`photo-check.html`)** runs on the visitor's own device. The photo is never uploaded. The measuring is in `assets/photo-metrics.js` and the wording and limits are in `judge()` in `assets/photo-check.js`.
+- **Outfit planner (`prepare.html`)** is in `assets/wear.js`. The people are drawings from `assets/figure.js`.
+- **Team Day plan (`team-plan.html`)** uses the Team Day rate from the hub. For a plan made for one office, send `team-plan.html?for=Office%20Name&people=8&via=office`.
+- **How people found the site:** each booking request ends with a "Website note" that names the site or shared link the person came from and the pages they opened. It's made in `assets/share.js` and is only sent with a request.
+
+## Passport photo page
+
+- The price isn't in the hub. It's typed in `passport-photos.html`: search for "data-first" and for each dollar amount, and change the form, the price box, the top of the page and the block for Google together.
+- The photo rules were checked on December 30, 2026 against canada.ca. Check them again every few months, then change the date on the page.
+- Never put the studio's street address on this page. It goes on the back of one print only.
+- `assets/passport.css` and `assets/passport.js` belong to this page only. The form sends through the same key as the booking form.
 
 ## Being found on Google
 

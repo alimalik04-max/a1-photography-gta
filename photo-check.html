@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free LinkedIn photo check: is your headshot good enough? | A1 Photography GTA</title>
+<meta name="description" content="Check your LinkedIn or profile photo free: framing, size, sharpness, light and background. See it as others do and save a better crop. It stays on your device.">
+<meta name="theme-color" content="#0c0a09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free LinkedIn photo check: is your headshot good enough? | A1 Photography GTA">
+<meta property="og:url" content="https://photos.alimalikbusiness.ca/photo-check.html">
+<meta property="og:image" content="https://photos.alimalikbusiness.ca/assets/share-check.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="A1 Photography GTA">
+<meta property="og:description" content="Check your LinkedIn or profile photo free: framing, size, sharpness, light and background. See it as others do and save a better crop. It stays on your device.">
+<link rel="canonical" href="https://photos.alimalikbusiness.ca/photo-check.html">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=c87c7ceb">
+<link rel="stylesheet" href="assets/extras.css?v=6c9ac398">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html" aria-label="A1 Photography GTA, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="2.2" fill="#e8643c"/></svg>
+      <span>A1 Photography <em>GTA</em></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="packages.html">Packages</a>
+      <a href="teams.html">Team Day</a>
+      <a href="passport-photos.html">Passport<span class="more"> photos</span></a>
+      <a href="work.html">Work</a>
+      <a href="prepare.html">Your session</a>
+      <a href="faq.html">Questions</a>
+      <a class="nav-book" href="book.html">Book a session</a>
+    </nav>
+    <a class="btn btn-sm top-book" href="book.html">Book <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero pc-hero">
+  <div class="wrap pc-grid">
+    <div>
+      <p class="eyebrow"><span class="dot"></span>Free photo check</p>
+      <h1>Is your profile photo <em>good enough?</em></h1>
+      <p class="lede">Find out in a minute. You'll see your photo the size other people see it, what to fix, and a better crop you can save.</p>
+      <ul class="ticks pc-ticks">
+        <li>Your photo stays on this device. It's never uploaded.</li>
+        <li>It checks the photo, never your looks.</li>
+        <li>If you don't need a new one, it says so.</li>
+      </ul>
+    </div>
+    <div class="pc glow" id="pc" data-step="0">
+      <div class="pc-pick" id="pcPick">
+        <svg viewBox="0 0 220 150" aria-hidden="true" class="pc-art"><circle cx="78" cy="75" r="62" class="r"/><circle cx="168" cy="48" r="26" class="r"/><circle cx="172" cy="112" r="15" class="r"/><g class="p"><circle cx="78" cy="62" r="20"/><path d="M40 120c4-24 20-32 38-32s34 8 38 32"/><circle cx="168" cy="43" r="8.500"/><path d="M152 67c2-10 8-13.500 16-13.500s14 3.500 16 13.500"/><circle cx="172" cy="109" r="5"/><path d="M163 122.500c1-5.500 4.500-7.500 9-7.500s8 2 9 7.500"/></g></svg>
+        <label class="btn btn-lg full" for="pcFile">Choose your photo</label>
+        <input type="file" id="pcFile" accept="image/*" class="pc-file">
+        <p class="small muted center">Use the one on your LinkedIn, résumé or company page. A screenshot works too.</p>
+        <p class="form-error" id="pcError" role="alert"></p>
+      </div>
+      <div id="pcLine" hidden>
+        <h2 class="pc-t" id="pcLineTitle" tabindex="-1">Fit your head in the oval</h2>
+        <p class="muted">Drag to move, pinch or slide to zoom. Your chin goes at the bottom and the top of your hair at the top.</p>
+        <canvas id="pcStage" tabindex="0" role="application" aria-label="Your photo. Move it with the arrow keys, zoom with plus and minus."></canvas>
+        <label class="pc-z"><span>Zoom</span><input type="range" id="pcZoom" min="0" max="100" step=".5" value="40"></label>
+        <button type="button" class="btn full btn-lg" id="pcCheck">Check my photo</button>
+        <p class="center pc-b"><button type="button" class="linkish" id="pcBack">Choose a different photo</button></p>
+      </div>
+      <div id="pcOut" hidden></div>
+      <noscript><p>The photo check needs JavaScript turned on.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="phone">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Do it yourself</p>
+    <h2 data-reveal style="--d:1">A better photo <em>with your phone.</em></h2>
+    <p class="sub" data-reveal>Can't book a session right now? These five things do most of the work.</p>
+    <ol class="steps pc-steps">
+      <li data-reveal><span class="num">01</span><b>Face a window.</b> Stand an arm's length from it in the daytime and turn the ceiling lights off.</li>
+      <li data-reveal style="--d:1"><span class="num">02</span><b>Use the back camera.</b> It's sharper than the selfie one. Prop the phone up and set the timer.</li>
+      <li data-reveal style="--d:2"><span class="num">03</span><b>Keep it at eye level.</b> Two big steps away, then crop in. Up close, a phone makes noses look bigger.</li>
+      <li data-reveal style="--d:3"><span class="num">04</span><b>Leave room behind you.</b> Two steps in front of a plain wall gets rid of shadows.</li>
+      <li data-reveal style="--d:4"><span class="num">05</span><b>Take thirty.</b> Breathe out before each one. The good one is usually near the end.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="questions">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Good to know</p>
+    <h2 data-reveal style="--d:1">Profile photo <em>questions.</em></h2>
+    <div class="faq">
+      <details><summary>What size should a LinkedIn photo be?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>LinkedIn asks for at least 400 by 400 pixels, as a JPG or PNG under 8 MB. It shows the photo in a circle, so keep your head in the middle. Bigger is fine, because LinkedIn shrinks it.</p></div></details>
+      <details><summary>How much of the photo should my face fill?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>LinkedIn suggests about 60% of the frame. Most phone photos are far below that, and on a small screen the person becomes hard to recognise.</p></div></details>
+      <details><summary>Can I use a selfie?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>You can. At arm's length a phone stretches whatever is closest, usually your nose and forehead. Propping the phone up two steps away and using the timer fixes that.</p></div></details>
+      <details><summary>How often should I update it?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Whenever it stops looking like you. For most people that's every two or three years, or after a big change in hair, glasses or job.</p></div></details>
+      <details><summary>What happens to the photo I check here?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Nothing leaves your phone or computer. Your own browser does the measuring, and the photo is gone from the page when you close it.</p></div></details>
+    </div>
+    <p class="small muted" style="margin-top:22px">Photo size and framing advice checked December 30, 2026. A1 Photography GTA isn't connected with LinkedIn.</p>
+  </div>
+</section>
+
+<section class="section cta-section">
+  <div class="wrap">
+    <div class="cta-card">
+      <p class="eyebrow">Know someone job hunting?</p>
+      <h2>Send them <em>the free check.</em></h2>
+      <p>It takes a minute, and their photo stays with them.</p>
+      <div class="cta-row"><button type="button" class="btn" data-send>Send this page</button><a class="btn ghost" href="book.html">Book a session</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <p class="brand-foot">A1 Photography <em>GTA</em></p>
+      <p class="muted">Headshots at your home or office.<br>Based in Mississauga, working across the GTA.</p>
+    </div>
+    <div>
+      <p class="foot-h">Explore</p>
+      <ul class="foot-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="teams.html">Team Day</a></li>
+        <li><a href="passport-photos.html">Passport photos</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="prepare.html">Your session</a></li>
+        <li><a href="photo-check.html">Free photo check</a></li>
+        <li><a href="team-plan.html">Team Day planner</a></li>
+        <li><a href="faq.html">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-h">Contact</p>
+      <ul class="foot-list">
+        <li><a href="tel:+14377274621">437-727-4621</a></li>
+        <li><a href="mailto:contact@alimalikbusiness.ca">contact@alimalikbusiness.ca</a></li>
+        <li><a href="https://www.facebook.com/share/18omPXefNU/" target="_blank" rel="noopener">A1 Photography GTA on Facebook</a></li>
+        <li><a href="book.html">Book a session</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="wrap small muted foot-guides"><b>Guides:</b> <a href="at-home-headshots.html">At-home headshots</a> · <a href="headshot-prices-mississauga.html">Headshot prices in Mississauga</a> · <a href="realtor-headshots.html">Realtor headshots</a></p>
+  <p class="wrap small muted foot-copy">© <span id="yr"></span> A1 Photography GTA · <a href="https://claude.ai/artifact/STtDPhXVz4AJySXGXcRhHD#a1" rel="nofollow noopener" target="_blank">Admin login</a></p>
+</footer>
+
+<div class="mobile-bar" role="region" aria-label="Quick contact">
+  <a class="btn ghost" href="sms:+14377274621">Text</a>
+  <a class="btn" href="book.html">Book a session</a>
+</div>
+
+<script src="assets/settings.js?v=015d41a8" defer></script>
+<script src="assets/share.js?v=c0189996" defer></script>
+<script src="assets/site.js?v=30df0548" defer></script>
+<script src="assets/photo-metrics.js?v=c211e673" defer></script>
+<script src="assets/photo-check.js?v=34aee38a" defer></script>
+</body>
+</html>

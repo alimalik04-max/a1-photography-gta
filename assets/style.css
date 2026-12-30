@@ -471,3 +471,16 @@ details[open] .plus { transform: rotate(135deg); background: var(--grad-btn); bo
   .sent-ico svg { stroke-dashoffset: 0; }
   @view-transition { navigation: none; }
 }
+
+/* ---------- room for "Passport photos" in the menu on small laptops and tablets ---------- */
+@media (min-width: 901px) and (max-width: 1160px) {
+  .nav a { padding: 8px 9px; font-size: 14.5px; }
+  .nav .more { display: none; }
+  .top-in { gap: 14px; }
+}
+@media (min-width: 901px) and (max-width: 950px) { .top-book { display: none; } }
+.nav-open .nav a:nth-child(8) { transition-delay: .28s; }
+.teaser-gap { margin-top: 18px; }
+
+/* ---------- links to the guides, above the copyright line ---------- */
+.foot-guides { margin-top: 34px; line-height: 2; } .foot-guides a { text-underline-offset: 3px; display: inline-block; padding: 3px 0; } .foot-guides + .foot-copy { margin-top: 14px; }

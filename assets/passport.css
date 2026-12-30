@@ -1,0 +1,33 @@
+/* Passport photo page only. Colours and shared pieces come from style.css. */
+.pass-hero h1 { font-size: clamp(42px, 5.6vw, 76px); }
+.pass-hero .facts dd { font-size: 27px; }
+.pass-frame svg { width: 100%; height: auto; font-family: var(--sans); }
+.pass-frame figcaption { font-size: 15px; color: #d4ccc1; }
+.who-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.who-list li { padding: 26px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(170deg, rgba(255,255,255,.05), rgba(255,255,255,.012)); color: #cfc7bc; }
+.who-list b { display: block; font: 400 27px/1.1 var(--serif); color: var(--text); margin-bottom: 8px; }
+#visit .book-in > *, #visitForm label, #visitForm .row2 { min-width: 0; } /* long choices never widen a phone screen */
+#visitForm { grid-template-columns: minmax(0, 1fr); }
+.pass-price { text-align: center; }
+.pass-big { font: 400 88px/1 var(--serif); margin: 4px 0 2px; }
+.pass-ask { font: 400 30px/1.2 var(--serif); margin: 8px 0 14px; }
+.pass-line { margin: 0 0 10px; color: #d4ccc1; }
+.pass-line b { color: var(--text); }
+.pass-price .small { margin: 18px 0 22px; }
+.pass-tips ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+.pass-tips li { display: flex; gap: 12px; color: #d4ccc1; }
+.pass-tips li::before { content: ""; width: 7px; height: 7px; margin-top: .65em; border-radius: 50%; flex: none; background: var(--ember); }
+.pass-tips h3 { margin-top: 0; }
+.pass-source { margin-top: 26px; max-width: 70ch; }
+.pass-source a { color: var(--amber); }
+.pass-note, .pass-total { margin: 0; padding: 14px 18px; border-radius: 14px; font-size: 15px; color: #e0d6ca; background: linear-gradient(130deg, rgba(232,100,60,.16), rgba(94,33,99,.14)); border: 1px solid rgba(246,194,122,.25); }
+.pass-total { font-size: 17px; text-align: center; }
+.pass-total b { font: 400 28px/1 var(--serif); margin-left: 4px; }
+@media (max-width: 900px) { #visit .book-in { grid-template-columns: minmax(0, 1fr); gap: 34px; } }
+@media (max-width: 1080px) { .who-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) {
+  .who-list { grid-template-columns: 1fr; gap: 10px; }
+  .who-list li { padding: 18px 20px; }
+  .pass-hero .facts dd { font-size: 21px; }
+}
+.mobile-bar.aside { transform: translateY(100%); visibility: hidden; }

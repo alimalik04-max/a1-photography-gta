@@ -235,7 +235,7 @@ if ($("#tRange")) {
     const mins = people * 12.5 + 15;            // about 12 to 13 minutes each plus setup
     const h = Math.round(mins / 30) / 2;          // round to the nearest half hour
     $("#tTime").textContent = h < 1 ? "under an hour" : `about ${h} hour${h === 1 ? "" : "s"}`;
-    $("#tBook").href = bookHref("team", people);
+    $("#tBook").href = bookHref("team", people); if ($("#tPlan")) $("#tPlan").href = `team-plan.html?people=${people}`;
   };
   $("#tMinus").addEventListener("click", () => team(people - 1));
   $("#tPlus").addEventListener("click", () => team(people + 1));
@@ -383,7 +383,7 @@ async function sendOnline(subject, fromName, f) {
   const targets = keys.length ? keys.map(k => ["https://api.web3forms.com/submit", k]) : CONFIG.formEndpoint ? [[CONFIG.formEndpoint, ""]] : [];
   if (!targets.length) return false;
   const post = async ([url, key]) => {
-    const data = { subject, _subject: subject, from_name: fromName, name: f.name, phone: f.phone || "not given", message: f.body };
+    const data = { subject, _subject: subject, from_name: fromName, name: f.name, phone: f.phone || "not given", message: `${f.body}\n\n${CameFrom.line()}` };
     if (key) data.access_key = key;
     if (f.email) { data.email = f.email; data.replyto = f.email; }
     const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000); // a stuck connection ends with the email and text buttons
@@ -427,6 +427,7 @@ if (sel) {
   const torontoToday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "2-digit", day: "2-digit" }).format(today);
   const tomorrow = new Date(torontoToday + "T12:00:00Z"); tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
   $("#dateIn").min = tomorrow.toISOString().slice(0, 10);
+  const day = params.get("date"); if (/^20\d\d-\d\d-\d\d$/.test(day || "") && day >= $("#dateIn").min) $("#dateIn").value = day; // from the Team Day plan
 }
 
 /* ---------- booking request ---------- */
