@@ -106,7 +106,7 @@
         <a class="btn ghost btn-lg" href="packages.html#finder">Find my package</a>
       </div>
       <dl class="facts" data-reveal style="--d:4">
-        <div><dt>From</dt><dd>$49</dd></div>
+        <div><dt>From</dt><dd><span data-set="from">$49</span></dd></div>
         <div><dt>Delivery</dt><dd>Same day possible</dd></div>
         <div><dt>Where</dt><dd>Your place</dd></div>
       </dl>
@@ -150,7 +150,7 @@
     <div class="features pillars">
       <div class="feature glow" data-reveal><span class="f-ico">⚡</span><h3>Fast</h3><p>Setup takes about 15 minutes and a quick session is done in 15 more. Need your photos today? <b>Same-day delivery is possible.</b></p></div>
       <div class="feature glow" data-reveal style="--d:1"><span class="f-ico">◎</span><h3>Efficient</h3><p>The studio comes to your home or office, so there's no travel and no waiting room. A Team Day photographs your whole team in one morning.</p></div>
-      <div class="feature glow" data-reveal style="--d:2"><span class="f-ico">$</span><h3>Cost-effective</h3><p>Sessions from $49, with clear prices up front. Extra edited photos are $20 each, so you only pay for what you use.</p></div>
+      <div class="feature glow" data-reveal style="--d:2"><span class="f-ico">$</span><h3>Cost-effective</h3><p>Sessions from <span data-set="from">$49</span>, with clear prices up front. Extra edited photos are <span data-set="extra">$20</span> each, so you only pay for what you use.</p></div>
     </div>
   </div>
 </section>
@@ -174,10 +174,10 @@
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
-      <div><p class="eyebrow" data-reveal>Packages</p><h2 data-reveal style="--d:1">Clear prices, <em>from $49.</em></h2></div>
+      <div><p class="eyebrow" data-reveal>Packages</p><h2 data-reveal style="--d:1">Clear prices, <em>from <span data-set="from">$49</span>.</em></h2></div>
       <a class="btn ghost" href="packages.html" data-reveal>Compare packages <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></a>
     </div>
-    <p class="offer-tag" id="offerTag" hidden>January pricing until Jan 10</p>
+    <p class="offer-tag" id="offerTag" hidden>January pricing until <span data-set="janEnds">Jan 10</span></p>
     <div class="cards" id="cards"></div>
   </div>
 </section>
@@ -234,7 +234,7 @@
       <div>
         <p class="eyebrow">For offices</p>
         <h2>Team Day. <em>Everyone matches.</em></h2>
-        <p>One backdrop at your office, everyone's headshot one after another. $75 per person, 3 people minimum.</p>
+        <p>One backdrop at your office, everyone's headshot one after another. <span data-set="team">$75</span> per person, 3 people minimum.</p>
       </div>
       <span class="btn">Plan a Team Day <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg></span>
     </a>
@@ -283,7 +283,7 @@
       </ul>
     </div>
   </div>
-  <p class="wrap small muted foot-copy">© <span id="yr"></span> A1 Photography GTA</p>
+  <p class="wrap small muted foot-copy">© <span id="yr"></span> A1 Photography GTA · <a href="https://claude.ai/artifact/STtDPhXVz4AJySXGXcRhHD#a1" rel="nofollow noopener" target="_blank">Admin login</a></p>
 </footer>
 
 <div class="mobile-bar">
@@ -291,6 +291,7 @@
   <a class="btn" href="book.html">Book a session</a>
 </div>
 
+<script src="assets/settings.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

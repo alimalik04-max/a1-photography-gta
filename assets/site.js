@@ -13,7 +13,7 @@ const CONFIG = {
   // Backup only, if you'd rather use another form service: paste its form address, for example
   // a free Formspree form like "https://formspree.io/f/abcd1234". Ignored while web3formsKey is filled in.
   formEndpoint: "",
-  januaryPricingUntil: "2027-01-10", // last day of January pricing
+  januaryOn: true, januaryPricingUntil: "2027-01-10", // last day of January pricing
   teamRate: 75,
   teamMinimum: 3,
   extraPhoto: 20,
@@ -80,7 +80,9 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const ARR = '<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5"/></svg>';
 const today = new Date();
-const janOn = today <= new Date(CONFIG.januaryPricingUntil + "T23:59:59");
+const janNow = () => CONFIG.januaryOn && today <= new Date(CONFIG.januaryPricingUntil + "T23:59:59");
+let janOn = janNow();
+const janEnd = () => new Date(CONFIG.januaryPricingUntil + "T12:00:00").toLocaleDateString("en-CA", { month: "short", day: "numeric" }).replace(".", "");
 const params = new URLSearchParams(location.search);
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -111,7 +113,7 @@ if (menuBtn) {
 /* ---------- package cards ---------- */
 const offerTag = $("#offerTag");
 if (offerTag && janOn) offerTag.hidden = false;
-if ($("#cards")) {
+function showCards() {
   $("#cards").innerHTML = PACKAGES.map(({ id }, i) => {
     const p = pkg(id);
     const cut = p.price !== p.base;
@@ -119,12 +121,13 @@ if ($("#cards")) {
       <h3>${p.name}</h3>
       <p class="who">${p.who}</p>
       <p class="price">$${p.price}${cut ? `<s>$${p.base}</s>` : ""}</p>
-      <p class="was">${p.note && janOn ? p.note + " until Jan 10" : ""}</p>
+      <p class="was">${p.note && janOn ? p.note + " until " + janEnd() : ""}</p>
       <ul>${p.items.map(t => `<li>${t}</li>`).join("")}</ul>
       <a class="btn ghost full" href="${bookHref(id)}">Book ${p.name} ${ARR}</a>
     </article>`;
   }).join("");
 }
+if ($("#cards")) showCards();
 
 /* ---------- package finder ---------- */
 const answers = {};
@@ -183,6 +186,7 @@ if ($("#finderBox")) {
 }
 
 /* ---------- team calculator ---------- */
+let showTeam = () => {};
 if ($("#tRange")) {
   let people = 6;
   const range = $("#tRange");
@@ -204,6 +208,7 @@ if ($("#tRange")) {
   $("#tPlus").addEventListener("click", () => team(people + 1));
   range.addEventListener("input", e => team(parseInt(e.target.value, 10)));
   team(6);
+  showTeam = () => team(people);
 }
 
 /* ---------- what to wear tabs ---------- */
@@ -365,6 +370,10 @@ function busy(form, on) {
 
 /* ---------- booking form ---------- */
 const sel = $("#pkgSelect");
+function fillPackages() {
+  sel.innerHTML = PACKAGES.map(({ id }) => { const p = pkg(id); return `<option value="${id}">${p.name}, $${p.price}</option>`; }).join("")
+    + `<option value="team">Team Day, $${CONFIG.teamRate} per person</option><option value="unsure">Not sure yet</option>`;
+}
 function choose(id, people) {
   sel.value = id;
   $("#peopleWrap").hidden = id !== "team";
@@ -374,8 +383,7 @@ function choose(id, people) {
   if (id === "team") { $("#bookForm").elements.where.value = "At my office"; tod.value = "Morning"; }
 }
 if (sel) {
-  sel.innerHTML = PACKAGES.map(({ id }) => { const p = pkg(id); return `<option value="${id}">${p.name}, $${p.price}</option>`; }).join("")
-    + `<option value="team">Team Day, $${CONFIG.teamRate} per person</option><option value="unsure">Not sure yet</option>`;
+  fillPackages();
   const wanted = params.get("pkg");
   const ok = [...sel.options].some(o => o.value === wanted);
   const n = parseInt(params.get("people"), 10);
@@ -435,3 +443,24 @@ function done(text, actions) {
   $("#sent").hidden = false; $("#sent").focus();
 }
 if ($("#again")) $("#again").addEventListener("click", () => { $("#sent").hidden = true; $("#bookForm").hidden = false; });
+
+/* ---------- live settings from the owner's hub (assets/settings.js) ---------- */
+SiteSettings.start("a1", v => {
+  for (const p of PACKAGES) if (v[p.id]) p.price = v[p.id];
+  const brand = PACKAGES.find(p => p.id === "brand");
+  if (v.brandJan) brand.jan.price = v.brandJan;
+  if (brand.jan.price >= brand.price) brand.jan.price = brand.price;
+  brand.jan.note = brand.price > brand.jan.price ? `$${brand.price - brand.jan.price} off` : "";
+  if ("janOn" in v) CONFIG.januaryOn = v.janOn;
+  if (v.janEnds) CONFIG.januaryPricingUntil = v.janEnds;
+  if (v.teamRate) CONFIG.teamRate = v.teamRate;
+  if (v.extraPhoto) CONFIG.extraPhoto = v.extraPhoto;
+  janOn = janNow();
+  const text = { from: "$" + Math.min(...PACKAGES.map(p => p.price)), team: "$" + CONFIG.teamRate, extra: "$" + CONFIG.extraPhoto, janEnds: janEnd() };
+  $$("[data-set]").forEach(el => { el.textContent = text[el.dataset.set]; });
+  if (offerTag) offerTag.hidden = !janOn;
+  if ($("#cards")) { showCards(); $$("#cards [data-reveal]").forEach(c => c.classList.add("in")); }
+  if ($("#pick") && !$("#pick").hidden) showPick();
+  if (sel) { const kept = sel.value; fillPackages(); sel.value = kept; }
+  showTeam();
+});

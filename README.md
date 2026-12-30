@@ -17,6 +17,7 @@ Plain HTML, CSS and JavaScript. No build step: open `index.html` in a browser to
 | `404.html` | Page shown for a broken link |
 | `assets/style.css` | Colours, gradients, fonts, layout and animations |
 | `assets/site.js` | Packages and prices, Team Day maths, portfolio list, booking form, page effects |
+| `assets/settings.js` | Reads the live settings from the owner's hub |
 | `assets/photos/` | Portfolio photos (see the README inside) |
 | `assets/favicon.svg` | Browser tab icon |
 | `CNAME` | The web address GitHub Pages should use |
@@ -26,7 +27,9 @@ Colours live at the top of `assets/style.css`: `--grad-btn` is the button gradie
 
 ## Common changes
 
-Open `assets/site.js`:
+**Use the hub for prices, January pricing, the Team Day rate and the extra photo price.** The "Admin login" link at the bottom of every page opens it, and it's private to the owner's Claude account. The hub saves to a public Google Sheet, and `assets/settings.js` reads it when a page opens. If the sheet can't be read, the page uses the values in `assets/site.js`, so keep those close to the hub's. Add `?check=settings` to a page's address to see at the bottom whether it's connected. Page titles and Google descriptions still mention $49 and $75: change those in the `.html` files after a price change.
+
+For everything else, open `assets/site.js`:
 
 - **Prices and what's included:** the `PACKAGES` list. The `jan` part of a package is the January deal (Starter gets 4 photos, Personal Brand is $159). After `januaryPricingUntil` (Jan 10, 2027) the page switches to the regular prices by itself.
 - **Team Day:** `teamRate`, `teamMinimum`, `teamMorningMax` (how many people the calculator goes up to, one morning) and `teamMax` (the most the booking form takes).
