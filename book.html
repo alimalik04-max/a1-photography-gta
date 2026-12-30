@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=f4b78560">
+<link rel="stylesheet" href="assets/style.css?v=e675273b">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -50,7 +50,7 @@
 
 <main id="main">
 <section class="page-hero book-hero">
-  <div class="wrap book-in">
+  <div class="wrap book-in book-page">
     <div class="book-intro">
       <p class="eyebrow" data-reveal><span class="dot"></span>Book a session</p>
       <h1 data-reveal style="--d:1">Let's find you <em>a time.</em></h1>
@@ -77,10 +77,10 @@
               <option>Not sure yet</option>
             </select>
           </label>
-          <label>City or area<input name="area" placeholder="e.g. Mississauga, Oakville"></label>
+          <label><span>City or area <span class="opt">(optional)</span></span><input name="area" placeholder="e.g. Mississauga, Oakville"></label>
         </div>
         <div class="row2">
-          <label>Preferred date<input name="date" type="date" id="dateIn"></label>
+          <label><span>Preferred date <span class="opt">(optional)</span></span><input name="date" type="date" id="dateIn"></label>
           <label>Time of day
             <select name="tod" id="todSel">
               <option>Any time</option>
@@ -91,6 +91,7 @@
           </label>
         </div>
         <label>Your name<input name="name" autocomplete="name"></label>
+        <p class="small muted" style="margin:0">A phone number or an email is enough.</p>
         <div class="row2">
           <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
           <label>Email<input name="email" type="email" autocomplete="email"></label>
@@ -150,6 +151,6 @@
 </div>
 
 <script src="assets/settings.js?v=015d41a8" defer></script>
-<script src="assets/site.js?v=7de236a5" defer></script>
+<script src="assets/site.js?v=7e9ea90a" defer></script>
 </body>
 </html>

@@ -337,6 +337,7 @@ details[open] .plus { transform: rotate(135deg); background: var(--grad-btn); bo
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .book-form input, .book-form select, .book-form textarea { width: 100%; font: 400 16px/1.4 var(--sans); color: var(--text); padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: rgba(12,10,9,.6); color-scheme: dark; transition: border-color .3s, box-shadow .3s, background .3s; }
 .book-form select { appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%23f6c27a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 16px; }
+.book-form input[type="date"] { -webkit-appearance: none; appearance: none; min-height: 52px; } /* an empty date shrinks to nothing on iPhones without this */
 .book-form option { background: var(--bg-2); }
 .book-form input::placeholder, .book-form textarea::placeholder { color: #948c82; }
 @media (hover: hover) and (pointer: fine) { .book-form input:hover, .book-form select:hover, .book-form textarea:hover { border-color: rgba(246,194,122,.35); } }
@@ -408,6 +409,10 @@ details[open] .plus { transform: rotate(135deg); background: var(--grad-btn); bo
   .float-chip.c1 { left: -8px; } .float-chip.c2 { right: -8px; }
   .features, .steps-3 { grid-template-columns: 1fr; }
   .book-intro { position: static; }
+  .book-page { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .book-page .book-intro { display: contents; } /* so the referral note can follow the form */
+  .book-page .eyebrow { align-self: flex-start; }
+  .book-page .referral { order: 1; margin-top: 28px; }
   .pick { grid-template-columns: 1fr; text-align: left; }
   .pick .acts { align-items: flex-start; }
   .foot-in { grid-template-columns: 1fr 1fr; }
@@ -416,11 +421,14 @@ details[open] .plus { transform: rotate(135deg); background: var(--grad-btn); bo
   .lightbox { padding: 70px 12px; }
   .lb-prev, .lb-next { top: auto !important; bottom: 20px; }
 }
+@media (max-width: 350px) { .contact-cards { grid-template-columns: 1fr !important; } }
 @media (max-width: 620px) {
-  .btn { white-space: normal; line-height: 1.2; text-align: center; } /* long labels wrap on narrow phones and with large text */
+  .btn { white-space: normal; line-height: 1.2; text-align: center; text-wrap: balance; } /* long labels wrap on narrow phones and with large text */
   body { font-size: 16px; padding-bottom: 84px; }
   .wrap { width: calc(100% - 36px); }
-  .cards, .steps, .swatches, .row2, .contact-cards { grid-template-columns: 1fr; }
+  .cards, .steps, .swatches, .row2 { grid-template-columns: 1fr; }
+  .contact-cards { gap: 10px; margin: 18px 0 26px; }
+  .contact-card { padding: 14px 14px; } .contact-card b { font-size: 15.5px; }
   .gallery { gap: 10px; }
   .gallery button { border-radius: 14px; }
   .card .who { min-height: 0; }

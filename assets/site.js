@@ -263,15 +263,14 @@ tabs.forEach((t, i) => {
 /* ---------- photos: hero, home strip, work gallery ---------- */
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 if (PHOTOS.length) {
-  const hv = $("#heroVisual");
-  if (hv) { hv.classList.add("photo"); hv.innerHTML = `<img src="${PHOTOS[0].src}" alt="${esc(PHOTOS[0].alt)}" fetchpriority="high">`; }
+  const hv = $("#heroVisual img"); // the page already holds the first photo, so it shows without waiting for this script
+  if (hv && hv.getAttribute("src") !== PHOTOS[0].src) { hv.src = PHOTOS[0].src; hv.alt = PHOTOS[0].alt; }
   if ($("#workStrip")) {
     const pick = PHOTOS.slice(1).filter(p => ["Studio", "Outdoor", "Editorial"].includes(p.tag)).slice(0, 4);
     $("#workStrip").hidden = !pick.length;
     $("#strip").innerHTML = pick.map((p, i) => `<a href="work.html" data-reveal style="--d:${i}" aria-label="See more work"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></a>`).join("");
   }
-  if ($("#workEmpty")) $("#workEmpty").hidden = true;
-}
+} else if ($("#workEmpty")) $("#workEmpty").hidden = false;
 if ($("#gallery") && PHOTOS.length) {
   const gallery = $("#gallery");
   gallery.innerHTML = PHOTOS.map((p, i) => `<button type="button" data-i="${i}" data-tag="${esc(p.tag || "")}" data-reveal style="--d:${i % 3}" aria-label="Open photo: ${esc(p.alt)}"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"></button>`).join("");
