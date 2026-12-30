@@ -417,6 +417,7 @@ details[open] .plus { transform: rotate(135deg); background: var(--grad-btn); bo
   .lb-prev, .lb-next { top: auto !important; bottom: 20px; }
 }
 @media (max-width: 620px) {
+  .btn { white-space: normal; line-height: 1.2; text-align: center; } /* long labels wrap on narrow phones and with large text */
   body { font-size: 16px; padding-bottom: 84px; }
   .wrap { width: calc(100% - 36px); }
   .cards, .steps, .swatches, .row2, .contact-cards { grid-template-columns: 1fr; }
